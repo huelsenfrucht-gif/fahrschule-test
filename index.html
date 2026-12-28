@@ -4,10 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>Fahrschule Kirsch</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23101316'/><path d='M9 7h4v15h10v4H9z' fill='%234b8dff'/></svg>">
-  <script type="module" crossorigin src="./assets/haupt-Du6ff81g.js"></script>
+  <script type="module" crossorigin src="./assets/haupt-DWfTG5x8.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
   <link rel="modulepreload" crossorigin href="./assets/wolke-8DI-laWM.js">
-  <link rel="stylesheet" crossorigin href="./assets/haupt-BP_S2-15.css">
+  <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
+  <link rel="stylesheet" crossorigin href="./assets/haupt-DAl7B3xA.css">
 </head>
 <body class="start web" data-reiter="start">
 <canvas id="welt"></canvas>
@@ -40,7 +41,7 @@
       <label data-gruppe="stadt"><input type="radio" name="art" value="vordermann"><span><img src="./menue/vordermann.webp" alt="" width="480" height="270" loading="lazy"><b>Vordermann bremst</b><small>Genug Abstand halten</small></span></label>
       <label data-gruppe="stadt"><input type="radio" name="art" value="einsatz"><span><img src="./menue/einsatz.webp" alt="" width="480" height="270" loading="lazy"><b>Rettungswagen</b><small>Mit Blaulicht von hinten</small></span></label>
       <label data-gruppe="autobahn"><input type="radio" name="art" value="auffahren"><span><img src="./menue/auffahren.webp" alt="" width="480" height="270" loading="lazy"><b>Auffahren</b><small>Du startest kurz vor der Auffahrt</small></span></label>
-      <label data-gruppe="autobahn"><input type="radio" name="art" value="bahn"><span><img src="./menue/bahn.webp" alt="" width="480" height="270" loading="lazy"><b>Auf der Autobahn</b><small>Du rollst schon: Abstand und Überholen</small></span></label>
+      <label data-gruppe="autobahn"><input type="radio" name="art" value="bahn"><span><img src="./menue/bahn.webp" alt="" width="480" height="270" loading="lazy"><b>Auf der Autobahn</b><small>Abstand halten und überholen</small></span></label>
       <label data-gruppe="autobahn"><input type="radio" name="art" value="einscheren"><span><img src="./menue/einscheren.webp" alt="" width="480" height="270" loading="lazy"><b>Knapp eingeschert</b><small>Abstand ruhig wiederherstellen</small></span></label>
       <label data-gruppe="autobahn"><input type="radio" name="art" value="abfahren"><span><img src="./menue/abfahren.webp" alt="" width="480" height="270" loading="lazy"><b>Abfahren</b><small>Kurz vor der Ausfahrt, dann in die Stadt</small></span></label>
       <label data-gruppe="autobahn"><input type="radio" name="art" value="autobahn"><span><img src="./menue/autobahn.webp" alt="" width="480" height="270" loading="lazy"><b>Ganze Autobahnfahrt</b><small>Von der Stadt auf die Autobahn und zurück</small></span></label>
@@ -170,6 +171,8 @@
     <label class="schalter"><span><b>Licht und Wischer automatisch</b>Aus: Du schaltest selbst</span><input type="checkbox" data-e="licht"></label>
     <label class="schalter"><span><b>Erlaubtes Tempo anzeigen</b></span><input type="checkbox" data-e="limit"></label>
     <label class="schalter"><span><b>Hilfen anzeigen</b>Karte, Tipps und markierte Parkfläche</span><input type="checkbox" data-e="hilfe"></label>
+    <label class="schalter"><span><b>Starthilfe</b>Checkliste bis zum Losfahren</span><input type="checkbox" data-e="starthilfe"></label>
+    <label class="schalter"><span><b>Starthilfe in der Prüfung</b>Nur den Knopf für den Motor zeigen</span><input type="checkbox" data-e="startpruefung"></label>
     <label class="schalter"><span><b>Nur das Cockpit</b>Keine Anzeigen über dem Bild. Tempo siehst du im Auto, den Weg in der Frontscheibe</span><input type="checkbox" data-e="pur"></label>
     <div class="felder"><label>Hindernisse unterwegs<select data-e="alltag"><option value="0">Keine</option><option value="0.05">Selten</option><option value="0.12">Wie im Alltag</option><option value="0.3">Oft</option></select></label><label>Gefahrentraining<select data-e="gefahr"><option value="0">Ruhig</option><option value="1">Normal</option><option value="2">Anspruchsvoll</option></select></label></div>
     <label class="schalter"><span><b>Fahrlehrer bremst mit</b>Nur im letzten Moment. In der Prüfung ist sie damit zu Ende</span><input type="checkbox" data-e="helfer"></label>
@@ -181,7 +184,8 @@
     <label class="regler">Helligkeit<input type="range" data-e="navihell" min="0" max="1" step="0.05"></label>
     <label class="regler">Größe<input type="range" data-e="navigross" min="0" max="1" step="0.05"></label>
     <label class="regler">Höhe über der Straße<input type="range" data-e="navihoch" min="0" max="1" step="0.05"></label>
-    <label class="schalter"><span><b>Karte im Auto-Bildschirm</b>Ohne eingezeichneten Weg</span><input type="checkbox" data-e="displaykarte"></label>
+    <label class="schalter"><span><b>Karte im Auto-Bildschirm</b></span><input type="checkbox" data-e="displaykarte"></label>
+    <label class="schalter"><span><b>Weg auf der Karte im Auto</b></span><input type="checkbox" data-e="displayweg"></label>
     <h2>Bild</h2>
     <div class="felder"><label>Jahreszeit<select data-e="jahr"><option value="fruehling">Frühling</option><option value="sommer">Sommer</option><option value="herbst">Herbst</option><option value="winter">Winter</option></select></label><label>Bildqualität<select data-e="guete"><option value="schoen">Schön</option><option value="normal">Normal</option><option value="schnell">Schnell</option></select></label></div>
     <label class="regler">Blickwinkel<input type="range" data-e="weite" min="70" max="105" step="1"></label>
@@ -231,6 +235,7 @@
   <button id="pauseknopf">Pause</button>
   <div id="aufgabe" hidden><b id="aname"></b><span id="ainfo"></span><div class="los"><button id="afertig">Fertig</button><button id="aoben">Von oben</button><button id="aweg">Auslassen</button></div></div>
   <button id="stopp" hidden>Stopp</button>
+  <aside id="startcheck" aria-label="Vor der Fahrt" hidden><button type="button" id="startsitz">Sitz und Spiegel prüfen · freiwillig</button><ol></ol></aside>
   <div id="hilfe" role="status"><p id="htext"></p><ol id="hpunkte" aria-hidden="true"></ol></div>
 </div>
 
@@ -278,6 +283,6 @@
   <div id="vergleich" hidden><table id="vtab"></table><p class="klein">Alle Autos starten vor derselben Lücke, mit der Hinterachse an derselben Stelle und demselben Verkehr.</p><div class="los"><select id="vauto" aria-label="Nächstes Auto"></select><button id="vnoch">Mit diesem Auto wiederholen</button></div></div>
   <div id="lob" hidden><p><b>Das war gut</b><span id="lgut"></span></p><p><b>Das bringt dich weiter</b><span id="lbesser"></span></p><button id="lueben">Das jetzt üben</button></div>
   <canvas id="plan" width="900" height="520"></canvas><ol id="fehler"></ol><div class="los"><button id="nochmal" class="haupt">Zurück zur Auswahl</button><button id="passend">Passende Fragen üben</button></div><p class="klein">Übungswertung, keine amtliche Bewertung. Die Fragen sind selbst geschrieben und nicht der amtliche Fragenkatalog. Straßen und Schilder beruhen auf offenen Daten und können von der echten Straße abweichen.</p></div></section>
-<footer><details><summary>© OpenStreetMap-Mitwirkende und weitere Quellen</summary><p>Titelbild: Skyline-Foto von Marco Almbauer (<a href="https://commons.wikimedia.org/wiki/File:Skyline_Frankfurt_am_Main_2019.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC0), Auto und Brücke selbst gebaut. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL): Straßen, Schilder, Bäume, Läden. Hessische Verwaltung für Bodenmanagement und Geoinformation: 3D-Gebäude und Luftbild. Autobahn GmbH: Baustellen. Aktuelles Wetter: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). „Car Concept“: Eric Chadwick, Darmstadt Graphics Group, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, Fenster und Farben angepasst.</p><p>Weitere 3D-Autos von Sketchfab, alle <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, verkleinert, Logos und Beschriftung entfernt: „Honda E (Detailed Interior) 2021“ von Alex Murias, „Mercedes E Class W212“ von Peter_D, „Golf R32“ von Nick Broad, „Volvo S90 Recharge (Free)“ von lazercar, „OPEL Astra GTC 2012“ von Comrade1280, „Audi A4 B5.5 Avant“ von Tomaso, „Dacia Duster Low Poly“ von solid3DDD, „2015 Hyundai Tucson“ und „2014 Fiat Ducato“ von razor24, „indonesian bus Ecoline“ von agungkuncoro13021986, „DAF XF 95“ von Kabourek Roman, „Generic passenger car pack“ von Comrade1280, „Smart By Material“ von Beztao centro de diseño, „Maintenance vehicles“ von ondrasaur, „125cc Naked Motorcycle“ von Peter Tilley. Keine Verbindung zu den Herstellern. Straßen- und Putzoberflächen: Poly Haven (CC0). Menschen: MakeHuman (CC0). Ein Teil der geparkten Autos ist nach den Parkangaben in OpenStreetMap aufgestellt, der Rest geschätzt.</p></details></footer>
+<footer><details><summary>© OpenStreetMap-Mitwirkende und weitere Quellen</summary><p>Titelbild: Skyline-Foto von Marco Almbauer (<a href="https://commons.wikimedia.org/wiki/File:Skyline_Frankfurt_am_Main_2019.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC0), Auto und Brücke selbst gebaut. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL): Straßen, Schilder, Bäume, Läden. Hessische Verwaltung für Bodenmanagement und Geoinformation: 3D-Gebäude, Höhenmodelle und Luftbild. Stadt Frankfurt am Main, „Baumkataster OP“ (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">Datenlizenz Deutschland Namensnennung 2.0</a>): Straßenbäume, Daten verändert. Autobahn GmbH: Baustellen. Aktuelles Wetter: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). „Car Concept“: Eric Chadwick, Darmstadt Graphics Group, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, Fenster und Farben angepasst.</p><p>Weitere 3D-Autos von Sketchfab, alle <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, verkleinert, Logos und Beschriftung entfernt: „Honda E (Detailed Interior) 2021“ von Alex Murias, „Mercedes E Class W212“ von Peter_D, „Golf R32“ von Nick Broad, „Volvo S90 Recharge (Free)“ von lazercar, „OPEL Astra GTC 2012“ von Comrade1280, „Audi A4 B5.5 Avant“ von Tomaso, „Dacia Duster Low Poly“ von solid3DDD, „2015 Hyundai Tucson“ und „2014 Fiat Ducato“ von razor24, „indonesian bus Ecoline“ von agungkuncoro13021986, „DAF XF 95“ von Kabourek Roman, „Generic passenger car pack“ von Comrade1280, „Smart By Material“ von Beztao centro de diseño, „Maintenance vehicles“ von ondrasaur, „125cc Naked Motorcycle“ von Peter Tilley. Keine Verbindung zu den Herstellern. Straßen- und Putzoberflächen: Poly Haven (CC0). Menschen: MakeHuman (CC0). Ein Teil der geparkten Autos ist nach den Parkangaben in OpenStreetMap aufgestellt, der Rest geschätzt.</p></details></footer>
 </body>
 </html>
