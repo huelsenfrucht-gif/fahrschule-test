@@ -4,10 +4,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>Fahrschule Frankfurt</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23101316'/><path d='M9 7h4v15h10v4H9z' fill='%234b8dff'/></svg>">
-  <script type="module" crossorigin src="./assets/haupt-DS833Abl.js"></script>
+  <script type="module" crossorigin src="./assets/haupt-C-wPHOak.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
-  <link rel="modulepreload" crossorigin href="./assets/wolke-BbUV2Gee.js">
-  <link rel="stylesheet" crossorigin href="./assets/haupt-D8KCZ1N9.css">
+  <link rel="modulepreload" crossorigin href="./assets/wolke-8DI-laWM.js">
+  <link rel="stylesheet" crossorigin href="./assets/haupt-BHdAEsjd.css">
 </head>
 <body class="start web" data-reiter="fahren">
 <canvas id="welt"></canvas>
@@ -146,16 +146,8 @@
       <label>Gas, Bremse<select data-e="pedale"><option value="auto">Automatisch</option><option value="tasten">Tastatur</option><option value="maus">Maus</option><option value="handy">Handy, iPad</option><option value="lenkrad">Pedale</option><option value="brille">Quest-Controller</option></select></label>
       <label>Kupplung<select data-e="gang"><option value="auto">Automatisch</option><option value="tasten">Tastatur</option><option value="lenkrad">Lenkrad</option></select></label></div>
     <p id="satztext" class="klein"></p><div class="los"><button id="diagnose">Diagnose kopieren</button></div></details>
-    </div><div class="spalte"><h2 class="nurtasten">Alle Tasten</h2><dl class="tasten">
-      <div><dt><kbd>W</kbd><kbd>S</kbd></dt><dd>Gas, Bremse und rückwärts</dd></div><div><dt><kbd>A</kbd><kbd>D</kbd></dt><dd>Lenken</dd></div>
-      <div><dt><kbd>Leer</kbd></dt><dd>Vollbremsung, Stopp</dd></div><div><dt><kbd>Maus</kbd></dt><dd>Wenn eingestellt: schieben lenkt, links bremst, rechts gibt Gas</dd></div><div><dt><kbd>Q</kbd><kbd>E</kbd></dt><dd>Blinker links, rechts</dd></div>
-      <div><dt><kbd>↑</kbd></dt><dd>Innenspiegel</dd></div><div><dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Kurz: Außenspiegel. Halten: Schulterblick</dd></div>
-      <div><dt><kbd>↓</kbd></dt><dd>Nach hinten schauen</dd></div><div><dt><kbd>G</kbd><kbd>H</kbd></dt><dd>Gurt, Hupe</dd></div>
-      <div><dt><kbd>K</kbd><kbd>J</kbd></dt><dd>Licht, Scheibenwischer</dd></div><div><dt><kbd>P</kbd></dt><dd>Pause</dd></div>
-      <div><dt><kbd>Enter</kbd></dt><dd>Grundaufgabe fertig</dd></div><div><dt><kbd>N</kbd></dt><dd>Grundaufgabe auslassen</dd></div>
-      <div><dt><kbd>V</kbd><kbd>L</kbd></dt><dd>Ansicht, Lenkhilfe</dd></div><div><dt><kbd>X</kbd><kbd>R</kbd></dt><dd>Warnblinker, zurück auf die Straße</dd></div><div><dt><kbd>F</kbd></dt><dd>Vollbild</dd></div><div><dt><kbd>⌫</kbd></dt><dd>8 Sekunden zurückspulen</dd></div>
-      <div><dt><kbd>0</kbd> bis <kbd>6</kbd></dt><dd>Leerlauf und Gänge bei Schaltung</dd></div><div><dt><kbd>,</kbd><kbd>.</kbd></dt><dd>Einen Gang runter, hoch</dd></div><div><dt><kbd>C</kbd><kbd>B</kbd></dt><dd>Kupplung treten, Rückwärtsgang</dd></div><div><dt><kbd>Z</kbd></dt><dd>Motor neu starten</dd></div>
-    </dl></div>
+    </div><div class="spalte"><h2>Knöpfe selbst wählen</h2><div id="knoepfe"></div>
+    <p class="klein nurtasten">Immer gleich: Esc macht Pause. Mit der Maus als Lenkrad bremst die linke Taste, die rechte gibt Gas.</p></div>
   </section>
 
   <section id="t-einst" role="tabpanel" aria-labelledby="r-einst" class="bogen" hidden>
@@ -223,10 +215,10 @@
 <section id="qr" class="decke" hidden><div class="karte" role="dialog" aria-modal="true" aria-labelledby="qrtitel"><h2 id="qrtitel"></h2><div class="qrzeile"><div id="qrbild"></div><div><p id="qrwas"></p><p id="qrkurz"></p></div></div><p id="qrstatus" role="status"></p><p class="klein nurmac">Beim ersten Mal erscheint eine Warnung, weil dein eigener Computer kein gekauftes Zertifikat hat. Auf iPhone und iPad: „Details einblenden“, dann unten „diese Website besuchen“ und „Website öffnen“. Auf anderen Geräten: „Erweitert“, dann weiter zur Seite. Die Verbindung bleibt in deinem WLAN.</p><div class="los"><button id="qrzu" class="haupt">Schließen</button><a id="qrsend" class="knopf" target="_blank" rel="noopener noreferrer" hidden>An Meta Quest senden</a></div></div></section>
 
 <section id="quest" class="decke" hidden><div class="karte" role="dialog" aria-modal="true" aria-labelledby="qutitel"><h2 id="qutitel">Meta Quest verbinden</h2>
-  <ol><li>Setz die Brille auf und öffne dort den Browser.</li><li>Geh auf <b id="quadresse"></b></li><li>In der Brille erscheint eine Nummer. Hier erscheint dann der Knopf zum Verbinden.</li></ol>
-  <p id="qustatus" role="status"></p><button id="quja" class="haupt" hidden></button>
+  <ol><li>Setz die Brille auf und öffne dort den Browser.</li><li>Geh auf <b id="quadresse"></b></li><li>In der Brille steht jetzt eine Nummer. Tippe sie hier ein:</li></ol>
+  <form id="quform"><input inputmode="numeric" autocomplete="off" maxlength="7" aria-label="Nummer aus der Brille" placeholder="000 000"><button class="haupt">Verbinden</button></form>
+  <p id="qustatus" role="status"></p>
   <p class="klein">Das machst du nur einmal. Leg die Seite in der Brille als Lesezeichen ab, dann verbindet sie sich ab jetzt von selbst.</p>
-  <details><summary>Hier erscheint nichts?</summary><p>Brille und Computer sollten im selben WLAN sein. Sonst tippe die Nummer aus der Brille hier ein.</p><form id="quform"><input inputmode="numeric" autocomplete="off" maxlength="7" aria-label="Nummer aus der Brille" placeholder="000 000"><button>Verbinden</button></form></details>
   <div class="los"><button id="quzu">Schließen</button><a id="qusend" class="knopf" target="_blank" rel="noopener noreferrer">Seite an die Quest schicken</a></div></div></section>
 
 <section id="lernrad" class="decke" hidden><div class="karte" role="dialog" aria-modal="true" aria-labelledby="ltitel"><h2 id="ltitel"></h2><p id="ltext"></p><div class="strahl" id="lbalken" aria-hidden="true"></div><div class="los" id="lgrad" hidden><button data-grad="900">Mehr als eine Umdrehung</button><button data-grad="360">Etwa eine Umdrehung</button><button data-grad="270">Weniger als eine Umdrehung</button></div><div class="los"><button id="lweiter">Überspringen</button><button id="lab">Abbrechen</button></div></div></section>
