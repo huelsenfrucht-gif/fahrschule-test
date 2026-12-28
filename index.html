@@ -4,11 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>Fahrschule Kirsch</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23101316'/><path d='M9 7h4v15h10v4H9z' fill='%234b8dff'/></svg>">
-  <script type="module" crossorigin src="./assets/haupt-DWfTG5x8.js"></script>
+  <script type="module" crossorigin src="./assets/haupt-gcVTFTOM.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
   <link rel="modulepreload" crossorigin href="./assets/wolke-8DI-laWM.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
-  <link rel="stylesheet" crossorigin href="./assets/haupt-DAl7B3xA.css">
+  <link rel="stylesheet" crossorigin href="./assets/haupt-BXd9CPHL.css">
 </head>
 <body class="start web" data-reiter="start">
 <canvas id="welt"></canvas>
@@ -172,6 +172,7 @@
     <label class="schalter"><span><b>Erlaubtes Tempo anzeigen</b></span><input type="checkbox" data-e="limit"></label>
     <label class="schalter"><span><b>Hilfen anzeigen</b>Karte, Tipps und markierte Parkfläche</span><input type="checkbox" data-e="hilfe"></label>
     <label class="schalter"><span><b>Starthilfe</b>Checkliste bis zum Losfahren</span><input type="checkbox" data-e="starthilfe"></label>
+    <label class="schalter"><span><b>Tastenliste</b>Oben rechts: welche Taste oder welcher Knopf was macht</span><input type="checkbox" data-e="tastenliste"></label>
     <label class="schalter"><span><b>Starthilfe in der Prüfung</b>Nur den Knopf für den Motor zeigen</span><input type="checkbox" data-e="startpruefung"></label>
     <label class="schalter"><span><b>Nur das Cockpit</b>Keine Anzeigen über dem Bild. Tempo siehst du im Auto, den Weg in der Frontscheibe</span><input type="checkbox" data-e="pur"></label>
     <div class="felder"><label>Hindernisse unterwegs<select data-e="alltag"><option value="0">Keine</option><option value="0.05">Selten</option><option value="0.12">Wie im Alltag</option><option value="0.3">Oft</option></select></label><label>Gefahrentraining<select data-e="gefahr"><option value="0">Ruhig</option><option value="1">Normal</option><option value="2">Anspruchsvoll</option></select></label></div>
@@ -235,6 +236,7 @@
   <button id="pauseknopf">Pause</button>
   <div id="aufgabe" hidden><b id="aname"></b><span id="ainfo"></span><div class="los"><button id="afertig">Fertig</button><button id="aoben">Von oben</button><button id="aweg">Auslassen</button></div></div>
   <button id="stopp" hidden>Stopp</button>
+  <aside id="tastenliste" aria-label="Tasten" hidden><button type="button" id="tlkopf" aria-expanded="true">Tasten</button><dl></dl></aside>
   <aside id="startcheck" aria-label="Vor der Fahrt" hidden><button type="button" id="startsitz">Sitz und Spiegel prüfen · freiwillig</button><ol></ol></aside>
   <div id="hilfe" role="status"><p id="htext"></p><ol id="hpunkte" aria-hidden="true"></ol></div>
 </div>
