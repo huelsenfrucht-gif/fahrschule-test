@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="de">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<title>Fahrschule Frankfurt</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23f6c700'/><path d='M9 7h4v15h10v4H9z' fill='%23111'/></svg>">
+  <script type="module" crossorigin src="./assets/haupt-VIuK1jID.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
+  <link rel="modulepreload" crossorigin href="./assets/wolke-EK7hN5Na.js">
+  <link rel="stylesheet" crossorigin href="./assets/haupt-BM4o9vd_.css">
+</head>
+<body class="start web" data-reiter="fahren">
+<canvas id="welt"></canvas>
+<div id="laden"><div><b>Frankfurt wird geladen</b><div class="lauf"><i id="balken"></i></div></div></div>
+
+<main id="start">
+  <header id="oben"><b id="marke">Fahrschule Frankfurt</b>
+  <nav id="reiter" role="tablist" aria-label="Bereiche">
+    <button role="tab" id="r-fahren" aria-controls="t-fahren" aria-selected="true">Fahren</button><button role="tab" id="r-garage" aria-controls="t-garage" aria-selected="false">Garage</button><button role="tab" id="r-lernen" aria-controls="t-lernen" aria-selected="false">Lernen</button><button role="tab" id="r-geraete" aria-controls="t-geraete" aria-selected="false">Geräte</button><button role="tab" id="r-einst" aria-controls="t-einst" aria-selected="false">Einstellungen</button>
+  </nav><button class="voll">Vollbild</button></header>
+
+  <section id="t-fahren" role="tabpanel" aria-labelledby="r-fahren">
+    <div id="vorn"><div id="schild" data-art="ort" aria-hidden="true"><b id="s1">Sachsenhausen</b><span id="s2">Stadt Frankfurt am Main</span></div>
+      <div id="rechts"><div id="zuletzt" hidden><span id="zletzt"></span><button id="znaechste"></button></div><button id="chip" title="Auto wechseln"><img id="cbild" alt=""><span><b id="cname"></b><small id="cklasse"></small></span><i>Wechseln</i></button></div></div>
+    <div id="pult">
+    <fieldset class="karten"><legend class="weg">Was möchtest du fahren?</legend>
+      <label><input type="radio" name="art" value="frei" checked><span><img src="./menue/frei.webp" alt="" width="480" height="270"><b>Einfach losfahren</b><small>Mit oder ohne Ziel</small></span></label>
+      <label><input type="radio" name="art" value="stadt"><span><img src="./menue/stadt.webp" alt="" width="480" height="270"><b>Prüfungsfahrt</b><small>Fehler siehst du erst am Ende</small></span></label>
+      <label><input type="radio" name="art" value="rechts"><span><img src="./menue/rechts.webp" alt="" width="480" height="270"><b>Rechts abbiegen</b><small>Mit Radfahrer, danach siehst du dich von oben</small></span></label>
+      <label><input type="radio" name="art" value="parken"><span><img src="./menue/parken.webp" alt="" width="480" height="270"><b>Nur parken</b><small>Drei Parklücken, kurze Wege</small></span></label>
+      <label><input type="radio" name="art" value="autobahn"><span><img src="./menue/autobahn.webp" alt="" width="480" height="270"><b>Nur Autobahn</b><small>Auffahren, überholen, abfahren</small></span></label>
+      <label><input type="radio" name="art" value="aufgaben"><span><img src="./menue/aufgaben.webp" alt="" width="480" height="270"><b>Grundaufgaben</b><small>Einparken, wenden, Gefahrbremsung</small></span></label>
+      <label><input type="radio" name="art" value="probe"><span><img src="./menue/probe.webp" alt="" width="480" height="270"><b>Schweizer Straße</b><small>Probefahrt, zwei Minuten</small></span></label>
+      <label><input type="radio" name="art" value="engstelle"><span><img src="./menue/engstelle.webp" alt="" width="480" height="270"><b>Engstellen</b><small>Vorbeifahren oder lieber warten</small></span></label>
+    </fieldset>
+    <div id="wahlzeile"><div class="felder">
+      <label id="f-ziel" class="breit">Ziel<input id="ziel" list="strassen" placeholder="Straße eintippen oder frei lassen" autocomplete="off"><datalist id="strassen"></datalist></label>
+      <label id="f-laenge" class="breit" hidden>Strecke<select id="laenge"><option value="stadt">Nur Stadt, etwa 30 Minuten</option><option value="voll">Mit Autobahn, etwa 60 Minuten</option></select></label>
+      <label id="f-kreuzung" class="breit" hidden>Kreuzung<select id="kreuzung"><option value="">Such eine für mich aus</option></select></label>
+      <label id="f-eng" class="breit" hidden>Was steht im Weg?<select id="eng"><option value="">Such etwas für mich aus</option></select></label>
+      <label id="f-lage" hidden>Lage<select id="englage"><option value="">Überraschung</option></select></label>
+      <label id="f-richtung" class="breit" hidden>Richtung<select id="richtung"><option value="">Von der Gartenstraße zum Südbahnhof</option><option value="1">Vom Südbahnhof zur Gartenstraße</option></select></label>
+      <label>Wetter<select data-e="wetter"><option value="sonne">Sonnig</option><option value="wolken">Bewölkt</option><option value="regen">Regen</option><option value="gewitter">Gewitter</option><option value="nebel">Nebel</option><option value="schnee">Schnee</option><option value="glatteis">Glatteis</option><option value="wind">Starker Wind</option><option value="zufall">Zufall</option><option value="jetzt">Wie gerade in Frankfurt</option></select></label>
+      <label>Tageszeit<select data-e="zeit"><option value="morgen">Morgen</option><option value="tag">Tag</option><option value="abend">Abend</option><option value="nacht">Nacht</option></select></label>
+      <label>Verkehr<select data-e="verkehr"><option value="0.35">Wenig</option><option value="1">Normal</option><option value="1.6">Viel</option></select></label>
+    </div>
+    <div class="los"><button id="zeigen">Erst zeigen lassen</button><button id="los" class="haupt">Losfahren</button></div></div>
+    <div id="fuss"><p id="steuerung"></p><p id="hinweis" role="status"></p></div></div>
+  </section>
+
+  <section id="t-garage" role="tabpanel" aria-labelledby="r-garage" hidden>
+    <div id="gdaten" class="tafel"><h1 id="gname"></h1><p id="gsatz"></p><dl id="gauto"></dl><p id="gquelle" class="klein"></p></div>
+    <div id="gwerk" class="tafel">
+      <h2>Farbe</h2><div id="gfarben" role="group" aria-label="Farbe"></div>
+      <label class="feld1">Getriebe<select id="gschalten"><option value="automatik">Automatik</option><option value="schalten">Schaltung, Kupplung automatisch</option><option value="kupplung">Schaltung mit Kupplung</option></select></label>
+      <details><summary>Sitz und Spiegel einstellen</summary><div class="stellen">
+      <label class="regler">Sitz, tief bis hoch<input type="range" id="g-sitz" min="-8" max="8" step="1"></label>
+      <label class="regler">Linker Spiegel, innen bis außen<input type="range" id="g-links" min="-15" max="15" step="1"></label>
+      <label class="regler">Rechter Spiegel, innen bis außen<input type="range" id="g-rechts" min="-15" max="15" step="1"></label>
+      <label class="regler">Beide Spiegel, tief bis hoch<input type="range" id="g-hoch" min="-10" max="10" step="1"></label>
+      <button id="gnormal">Auf normal stellen</button><p class="klein">Steig ein, dann siehst du beim Einstellen gleich, was der Spiegel zeigt.</p></div></details>
+      <details><summary>Welches Auto fährst du in der Fahrschule?</summary><div class="stellen"><div class="felder"><label>Klasse<select id="gklasse"><option>Kleinwagen</option><option selected>Kompaktklasse</option><option>Kombi</option><option>Limousine</option><option>SUV</option></select></label><label>Getriebe<select id="gart"><option value="schaltung">Schaltung</option><option value="automatik">Automatik</option></select></label><label>Länge in cm<input id="glang" type="number" min="330" max="520" step="1" value="430"></label></div><div id="grat" role="status"></div></div></details>
+    </div>
+    <div id="gleiste"><fieldset id="gliste" class="karten"><legend class="weg">Welches Auto möchtest du fahren?</legend></fieldset>
+      <div class="los"><p id="ghinweis" role="status"></p><button id="gaus" hidden>Aussteigen</button><button id="gparken">Einparken vergleichen</button><button id="gein" class="haupt">Einsteigen</button></div></div>
+  </section>
+
+  <section id="t-lernen" role="tabpanel" aria-labelledby="r-lernen" class="bogen" hidden>
+    <div class="spalte">
+    <h2>Im fahrenden Auto</h2>
+    <div class="zeilen">
+      <button data-lern="theorie"><b>Theorie im Auto</b>Fragen zu dem, was gerade vor dir passiert</button>
+      <button data-lern="blicke"><b>Nur schauen und blinken</b>Das Auto fährt selbst</button>
+      <button data-lern="schilder"><b>Schilder erkennen</b>Drück Stopp, sobald du halten musst</button>
+      <button data-lern="einparken"><b>Einparken verstehen</b>Das Auto parkt, du entscheidest</button>
+      <button data-lern="technik"><b>Auto und Technik</b>Teile finden, Fragen vom Prüfer</button>
+    </div>
+    </div><div class="spalte"><h2>Fragen ohne Fahren</h2>
+    <div class="felder"><label>Thema<select id="thema"><option value="">Alle Themen</option></select></label><label>Anzahl<select id="anzahl"><option>5</option><option selected>10</option><option>20</option></select></label></div>
+    <div class="los"><button id="fragen">Fragen starten</button><button id="falsche">Nur falsche wiederholen</button></div>
+    <h2>Anhalteweg ausprobieren</h2>
+    <div id="anhalt"><label>Tempo <output id="a-v">50 km/h</output><input type="range" id="a-tempo" min="20" max="130" step="10" value="50"></label><label>Straße<select id="a-glatt"><option value="1">Trocken</option><option value="0.6">Nass</option><option value="0.3">Schnee</option><option value="0.12">Eis</option></select></label><div class="strahl" aria-hidden="true"><i class="re"></i><i class="br"></i></div><p id="a-text" role="status"></p></div>
+    </div><div class="spalte"><h2>Dein Stand</h2><p id="stand"></p><ul id="stellen"></ul></div>
+  </section>
+
+  <section id="t-geraete" role="tabpanel" aria-labelledby="r-geraete" class="bogen" hidden>
+    <div class="spalte"><h2>Verbinden</h2>
+    <ul id="geraete">
+      <li id="g-handy"><div><b>Handy oder iPad als Lenkrad</b><span></span></div><button>Verbinden</button></li>
+      <li id="g-tausch" class="an" hidden><div><b>Rollen tauschen</b><span>Hier wird das Lenkrad, dort der Bildschirm</span></div><button>Tauschen</button></li>
+      <li id="g-halter"><div><b>Handy als VR-Brille</b><span></span></div><button>Verbinden</button></li>
+      <li id="g-brille"><div><b>Meta Quest</b><span></span></div><button>Verbinden</button></li>
+      <li id="g-rad"><div><b>Lenkrad oder Gamepad</b><span></span></div><button>Anlernen</button></li>
+      <li id="g-kamera"><div><b>Kamera für deinen Blick</b><span></span></div><button>Einschalten</button></li>
+      <li id="g-vergessen" hidden><div><b>Gekoppelte Geräte</b><span>Alle trennen. Danach braucht jedes Gerät einen neuen Code</span></div><button>Vergessen</button></li>
+    </ul>
+    </div><div class="spalte"><h2>Wer macht was</h2>
+    <div class="felder"><label class="breit">Zusammenstellung<select id="satz"><option value="auto">Automatisch</option><option value="halter">Handy in VR-Brille und iPad</option><option value="quest">Meta Quest und Lenkrad</option><option value="laptop">Laptop und Handy</option><option value="gemischt">Computer und gemischte Geräte</option><option value="eigen">Eigene Kombination</option></select></label>
+      <label>Lenken<select data-e="lenken"><option value="auto">Automatisch</option><option value="tasten">Tastatur</option><option value="maus">Maus</option><option value="handy">Handy, iPad</option><option value="lenkrad">Lenkrad</option><option value="brille">Quest-Controller</option></select></label>
+      <label>Gas, Bremse<select data-e="pedale"><option value="auto">Automatisch</option><option value="tasten">Tastatur</option><option value="maus">Maus</option><option value="handy">Handy, iPad</option><option value="lenkrad">Pedale</option><option value="brille">Quest-Controller</option></select></label>
+      <label>Kupplung<select data-e="gang"><option value="auto">Automatisch</option><option value="tasten">Tastatur</option><option value="lenkrad">Lenkrad</option></select></label></div>
+    <p id="satztext" class="klein"></p>
+    <dl id="balkenfeld"><div><dt>Lenkung</dt><dd id="b-lenk" class="mitte"><i></i><span></span></dd></div><div><dt>Gas</dt><dd id="b-gas"><i></i><span></span></dd></div><div><dt>Bremse</dt><dd id="b-bremse"><i></i><span></span></dd></div><div><dt>Blick</dt><dd id="b-blick"></dd></div></dl>
+    <p id="b-problem" role="status"></p><div class="los"><button id="diagnose">Diagnose kopieren</button></div>
+    <p class="klein">Das Kamerabild bleibt auf diesem Gerät und wird nicht gespeichert. In der Brille ist die Kamera aus.</p>
+    </div><div class="spalte"><h2 class="nurtasten">Alle Tasten</h2><dl class="tasten">
+      <div><dt><kbd>W</kbd><kbd>S</kbd></dt><dd>Gas, Bremse und rückwärts</dd></div><div><dt><kbd>A</kbd><kbd>D</kbd></dt><dd>Lenken</dd></div>
+      <div><dt><kbd>Leer</kbd></dt><dd>Vollbremsung, Stopp</dd></div><div><dt><kbd>Maus</kbd></dt><dd>Wenn eingestellt: schieben lenkt, links bremst, rechts gibt Gas</dd></div><div><dt><kbd>Q</kbd><kbd>E</kbd></dt><dd>Blinker links, rechts</dd></div>
+      <div><dt><kbd>↑</kbd></dt><dd>Innenspiegel</dd></div><div><dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Kurz: Außenspiegel. Halten: Schulterblick</dd></div>
+      <div><dt><kbd>↓</kbd></dt><dd>Nach hinten schauen</dd></div><div><dt><kbd>G</kbd><kbd>H</kbd></dt><dd>Gurt, Hupe</dd></div>
+      <div><dt><kbd>K</kbd><kbd>J</kbd></dt><dd>Licht, Scheibenwischer</dd></div><div><dt><kbd>P</kbd></dt><dd>Pause</dd></div>
+      <div><dt><kbd>Enter</kbd></dt><dd>Grundaufgabe fertig</dd></div><div><dt><kbd>N</kbd></dt><dd>Grundaufgabe auslassen</dd></div>
+      <div><dt><kbd>V</kbd><kbd>L</kbd></dt><dd>Ansicht, Lenkhilfe</dd></div><div><dt><kbd>X</kbd><kbd>R</kbd></dt><dd>Warnblinker, zurück auf die Straße</dd></div><div><dt><kbd>F</kbd></dt><dd>Vollbild</dd></div><div><dt><kbd>⌫</kbd></dt><dd>8 Sekunden zurückspulen</dd></div>
+      <div><dt><kbd>0</kbd> bis <kbd>6</kbd></dt><dd>Leerlauf und Gänge bei Schaltung</dd></div><div><dt><kbd>,</kbd><kbd>.</kbd></dt><dd>Einen Gang runter, hoch</dd></div><div><dt><kbd>C</kbd><kbd>B</kbd></dt><dd>Kupplung treten, Rückwärtsgang</dd></div><div><dt><kbd>Z</kbd></dt><dd>Motor neu starten</dd></div>
+    </dl></div>
+  </section>
+
+  <section id="t-einst" role="tabpanel" aria-labelledby="r-einst" class="bogen" hidden>
+    <div class="spalte">
+    <h2>Fahren</h2>
+    <label class="schalter"><span><b>Lenkhilfe</b>Hält auf gerader Strecke die Spur</span><input type="checkbox" data-e="assist"></label>
+    <label class="schalter"><span><b>Licht und Wischer automatisch</b>Aus: Du schaltest selbst</span><input type="checkbox" data-e="licht"></label>
+    <label class="schalter"><span><b>Erlaubtes Tempo anzeigen</b></span><input type="checkbox" data-e="limit"></label>
+    <label class="schalter"><span><b>Hilfen anzeigen</b>Karte, Tipps und gelbe Parkfläche</span><input type="checkbox" data-e="hilfe"></label>
+    <div class="felder"><label>Hindernisse unterwegs<select data-e="alltag"><option value="0">Keine</option><option value="0.05">Selten</option><option value="0.12">Wie im Alltag</option><option value="0.3">Oft</option></select></label><label>Gefahrentraining<select data-e="gefahr"><option value="0">Ruhig</option><option value="1">Normal</option><option value="2">Anspruchsvoll</option></select></label></div>
+    <h2>Bild</h2>
+    <div class="felder"><label>Jahreszeit<select data-e="jahr"><option value="fruehling">Frühling</option><option value="sommer">Sommer</option><option value="herbst">Herbst</option><option value="winter">Winter</option></select></label><label>Bildqualität<select data-e="guete"><option value="schoen">Schön</option><option value="normal">Normal</option><option value="schnell">Schnell</option></select></label></div>
+    <label class="regler">Blickwinkel<input type="range" data-e="weite" min="70" max="105" step="1"></label>
+    <div class="los"><button class="voll">Vollbild</button><button id="alles-weg">Lernstand löschen</button></div>
+    <h2>Stimme und Ton</h2>
+    <div class="felder"><label>Prüfer<select data-e="sprecher"><option value="mann">Männerstimme</option><option value="system">Stimme des Computers</option><option value="aus">Keine Stimme</option></select></label><label>Sprechtempo<select data-e="tempo"><option value="0.88">Langsam</option><option value="1">Normal</option><option value="1.15">Schnell</option></select></label></div>
+    <label class="regler">Lautstärke<input type="range" data-e="laut" min="0" max="1" step="0.05"></label>
+    <label class="schalter"><span><b>Fahrgeräusche</b></span><input type="checkbox" data-e="geraeusch"></label>
+    </div><div class="spalte"><h2>Lenkung</h2>
+    <label class="feld1">Einstellen für<select id="l-geraet"></select></label>
+    <div id="l-profil" role="group" aria-label="Lenkprofil"></div>
+    <canvas id="l-bild" aria-label="Vorschau: Lenkrad und Verlauf der letzten drei Sekunden"></canvas>
+    <div class="los"><button type="button" id="l-links">Links halten</button><button type="button" id="l-rechts">Rechts halten</button></div>
+    <p id="l-was" class="klein"></p>
+    <label class="regler">Tempo in der Vorschau<output id="l-kmh"></output><input type="range" id="l-tempo" min="5" max="160" step="5" value="10"></label>
+    </div><div class="spalte"><h2>Lenkung fein einstellen</h2>
+    <p id="l-satz"></p>
+    <div id="l-regler"></div>
+    <div class="los"><button type="button" id="l-werk">Zurück auf Werkseinstellung</button></div>
+    </div>
+  </section>
+</main>
+
+<section id="kalib" hidden><i id="punkt"></i><div class="karte"><h2 id="kalibtitel"></h2><p id="kalibtext"></p><div class="lauf"><i></i></div></div></section>
+
+<div id="drehen">Dreh das Gerät quer, dann siehst du die ganze Straße.</div>
+<div id="hud" hidden>
+  <div id="weg"><svg viewBox="0 0 48 48" aria-hidden="true"><path id="pfeil"/></svg><div><b id="wegm"></b><span id="wegname"></span></div></div>
+  <ul id="meldungen" aria-live="polite"></ul>
+  <div id="karte"><canvas width="360" height="360"></canvas><span id="strasse"></span></div>
+  <div id="tacho"><div id="regel" hidden><img id="rbild" alt="" hidden><span id="rampel" hidden><i></i><i></i><i></i></span><b id="rm"></b><small id="rtext"></small></div><div id="limit">30</div><div id="tempo"><b id="kmh">0</b><span id="einheit">km/h</span></div><b id="gang" hidden></b><div id="hweg" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path id="hpfeil"/></svg><b id="hm"></b></div></div>
+  <div id="pedale" aria-hidden="true"><i class="bl" id="bl">◀</i><span id="pb" class="pedal"><i></i></span><div id="lenkbalken"><i></i></div><span id="pg" class="pedal"><i></i></span><i class="bl" id="br">▶</i></div>
+  <div id="blick"><video muted playsinline></video><ol id="routine"><li data-g="innen">Innenspiegel</li><li data-g="spiegel">Außenspiegel</li><li data-g="schulter">Schulterblick</li></ol><p id="blicktext">Geradeaus</p></div>
+  <button id="pauseknopf">Pause</button>
+  <div id="aufgabe" hidden><b id="aname"></b><span id="ainfo"></span><div class="los"><button id="afertig">Fertig</button><button id="aoben">Von oben</button><button id="aweg">Auslassen</button></div></div>
+  <button id="stopp" hidden>Stopp</button>
+  <div id="hilfe" role="status"><p id="htext"></p><ol id="hpunkte" aria-hidden="true"></ol></div>
+</div>
+
+<section id="pause" class="decke" hidden><div class="karte" role="dialog" aria-modal="true" aria-labelledby="ptitel"><h2 id="ptitel">Pause</h2><p id="ptext"></p>
+  <div class="felder"><label>Wetter<select id="pwetter"></select></label><label>Tageszeit<select id="pzeit"></select></label><label class="breit"><span id="plenkname">Lenkung</span><select id="plenk"></select></label></div>
+  <div class="los"><button id="weiter" class="haupt">Weiterfahren</button><button id="pzurueck">8 Sekunden zurück</button><button id="pansicht">Ansicht wechseln</button><button id="pgerade">VR-Blick geradeaus setzen</button><button class="voll">Vollbild</button><button id="ende">Fahrt beenden</button></div></div></section>
+
+<section id="frage" hidden><div class="karte" role="dialog" aria-modal="true" aria-labelledby="ftext"><div class="kopf"><span id="fnr"></span><span id="fpunkte"></span></div><div class="mitbild"><img id="fbild" alt="" hidden><h2 id="ftext"></h2></div><div id="antworten"></div><p id="fwarum" role="status"></p><div class="los"><button id="fweiter" class="haupt">Antwort prüfen</button><button id="faus">Aufhören</button></div></div></section>
+
+<section id="technik" hidden><canvas id="tbild"></canvas>
+  <nav><button data-ort="aussen">Außen</button><button data-ort="motor">Motorraum</button><button data-ort="innen">Cockpit</button><button id="tpruef">Prüferfragen starten</button><button id="tzu">Zurück</button></nav>
+  <aside><h2 id="tname">Tippe ein Teil an</h2><p id="twas">Drehen: ziehen. Näher heran: scrollen.</p><div id="tliste"></div></aside></section>
+
+<section id="qr" class="decke" hidden><div class="karte" role="dialog" aria-modal="true" aria-labelledby="qrtitel"><h2 id="qrtitel"></h2><div class="qrzeile"><div id="qrbild"></div><div><p id="qrwas"></p><p id="qrkurz"></p></div></div><p id="qrstatus" role="status"></p><p class="klein nurmac">Beim ersten Mal erscheint eine Warnung, weil dein eigener Computer kein gekauftes Zertifikat hat. Auf iPhone und iPad: „Details einblenden“, dann unten „diese Website besuchen“ und „Website öffnen“. Auf anderen Geräten: „Erweitert“, dann weiter zur Seite. Die Verbindung bleibt in deinem WLAN.</p><div class="los"><button id="qrzu" class="haupt">Schließen</button><a id="qrsend" class="knopf" target="_blank" rel="noopener noreferrer" hidden>An Meta Quest senden</a></div></div></section>
+
+<section id="lernrad" class="decke" hidden><div class="karte" role="dialog" aria-modal="true" aria-labelledby="ltitel"><h2 id="ltitel"></h2><p id="ltext"></p><div class="strahl" id="lbalken" aria-hidden="true"></div><div class="los"><button id="lweiter" class="haupt">Weiter</button><button id="lab">Abbrechen</button></div></div></section>
+
+<section id="bericht" class="decke" hidden><div class="karte"><h2 id="urteil"></h2><p id="zahlen"></p>
+  <div id="fallbox" hidden><p id="ftipp"></p><svg id="fstrahl" viewBox="0 -4 604 190" role="img" aria-label="Zeitstrahl: Blick, Radfahrer, Blinker, Bremse, Kopf und Lenkung"></svg><input type="range" id="fzeit" aria-label="Zeitpunkt">
+    <div class="los"><button id="fspiel">Anhalten</button><button id="foben">Von oben</button><button id="finnen">Vom Fahrersitz</button></div><div id="fsprung"></div><p id="fmess" class="klein"></p>
+    <div class="los"><button id="fnoch" class="haupt">Genau diesen Moment noch einmal</button><button id="fandere">Gleiche Kreuzung, andere Lage</button><button id="fneu">Neue Kreuzung ohne Hilfen</button></div><div id="fspalten"></div></div>
+  <div id="mbox" hidden><div id="mliste" role="group" aria-label="Entscheidende Momente"></div><h3 id="mtitel"></h3><p id="msatz"></p><p id="mtipp"></p>
+    <input type="range" id="mzeit" aria-label="Zeitpunkt"><div class="los"><button id="mspiel">Anhalten</button><button id="mengste">Engste Stelle</button><button id="moben">Von oben</button><button id="minnen">Vom Fahrersitz</button><button id="mlangsam">Zeitlupe</button></div>
+    <dl id="mwerte"></dl><div class="los"><button id="mnoch" class="haupt">Noch einmal</button><button id="maehnlich">Ähnliche Stelle</button></div><div class="los"><select id="mauto" aria-label="Anderes Fahrzeug"></select><button id="manders">Mit anderem Fahrzeug</button></div></div>
+  <div id="vergleich" hidden><table id="vtab"></table><p class="klein">Alle Autos starten vor derselben Lücke, mit der Hinterachse an derselben Stelle und demselben Verkehr.</p><div class="los"><select id="vauto" aria-label="Nächstes Auto"></select><button id="vnoch">Mit diesem Auto wiederholen</button></div></div>
+  <div id="lob" hidden><p><b>Das war gut</b><span id="lgut"></span></p><p><b>Das bringt dich weiter</b><span id="lbesser"></span></p><button id="lueben">Das jetzt üben</button></div>
+  <canvas id="plan" width="900" height="520"></canvas><ol id="fehler"></ol><div class="los"><button id="nochmal" class="haupt">Zurück zur Auswahl</button><button id="passend">Passende Fragen üben</button></div><p class="klein">Übungswertung, keine amtliche Bewertung. Die Fragen sind selbst geschrieben und nicht der amtliche Fragenkatalog. Straßen und Schilder beruhen auf offenen Daten und können von der echten Straße abweichen.</p></div></section>
+<footer><details><summary>© OpenStreetMap-Mitwirkende und weitere Quellen</summary><p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL): Straßen, Schilder, Bäume, Läden. Hessische Verwaltung für Bodenmanagement und Geoinformation: 3D-Gebäude und Luftbild. Autobahn GmbH: Baustellen. Aktuelles Wetter: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). „Car Concept“: Eric Chadwick, Darmstadt Graphics Group, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, Fenster und Farben angepasst.</p><p>Weitere 3D-Autos von Sketchfab, alle <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, verkleinert, Logos und Beschriftung entfernt: „Honda E (Detailed Interior) 2021“ von Alex Murias, „Volvo S90 Recharge (Free)“ von lazercar, „OPEL Astra GTC 2012“ von Comrade1280, „Audi A4 B5.5 Avant“ von Tomaso, „Dacia Duster Low Poly“ von solid3DDD, „2015 Hyundai Tucson“ und „2014 Fiat Ducato“ von razor24, „indonesian bus Ecoline“ von agungkuncoro13021986, „DAF XF 95“ von Kabourek Roman, „Generic passenger car pack“ von Comrade1280, „Smart By Material“ von Beztao centro de diseño, „Maintenance vehicles“ von ondrasaur, „125cc Naked Motorcycle“ von Peter Tilley. Keine Verbindung zu den Herstellern. Straßen- und Putzoberflächen: Poly Haven (CC0). Menschen: MakeHuman (CC0). Ein Teil der geparkten Autos ist nach den Parkangaben in OpenStreetMap aufgestellt, der Rest geschätzt.</p></details></footer>
+</body>
+</html>
