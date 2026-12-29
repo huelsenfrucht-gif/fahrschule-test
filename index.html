@@ -4,11 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>Fahrschule Frankfurt</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23101316'/><path d='M9 7h4v15h10v4H9z' fill='%234b8dff'/></svg>">
-  <script type="module" crossorigin src="./assets/haupt-CzKwLv6A.js"></script>
+  <script type="module" crossorigin src="./assets/haupt-B-NPd49H.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
-  <link rel="modulepreload" crossorigin href="./assets/wolke-8DI-laWM.js">
+  <link rel="modulepreload" crossorigin href="./assets/wolke-BQ0V-pxd.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
-  <link rel="stylesheet" crossorigin href="./assets/haupt-k2S0PW9k.css">
+  <link rel="stylesheet" crossorigin href="./assets/haupt-BNq-1A4M.css">
 </head>
 <body class="start web" data-reiter="start">
 <canvas id="welt"></canvas>
@@ -56,6 +56,9 @@
       <label data-gruppe="kreuzung"><input type="radio" name="art" value="kreisel"><span><img src="./menue/kreisel.webp" alt="" width="480" height="270" loading="lazy"><b>Kreisverkehr</b><small>Einfahren, blinken, ausfahren</small></span></label>
       <label data-gruppe="parken"><input type="radio" name="art" value="laengs"><span><img src="./menue/laengs.webp" alt="" width="480" height="270" loading="lazy"><b>Längs parken</b><small>Rückwärts zwischen zwei Autos</small></span></label>
       <label data-gruppe="parken"><input type="radio" name="art" value="quer"><span><img src="./menue/quer.webp" alt="" width="480" height="270" loading="lazy"><b>Quer parken</b><small>In eine Lücke neben der Straße</small></span></label>
+      <label data-gruppe="parken"><input type="radio" name="art" value="vorwaerts"><span><img src="./menue/vorwaerts.webp" alt="" width="480" height="270" loading="lazy"><b>Quer vorwärts</b><small>Mit der Front voran einparken</small></span></label>
+      <label data-gruppe="parken"><input type="radio" name="art" value="ausparken"><span><img src="./menue/ausparken.webp" alt="" width="480" height="270" loading="lazy"><b>Ausparken</b><small>Blinken, schauen, hinausfahren</small></span></label>
+      <label data-gruppe="parken"><input type="radio" name="art" value="querraus"><span><img src="./menue/querraus.webp" alt="" width="480" height="270" loading="lazy"><b>Quer ausparken</b><small>Rückwärts, rundum schauen</small></span></label>
       <label data-gruppe="parken"><input type="radio" name="art" value="parken"><span><img src="./menue/parken.webp" alt="" width="480" height="270" loading="lazy"><b>Drei Lücken</b><small>Längs und quer, kurze Wege</small></span></label>
       <label data-gruppe="parken"><input type="radio" name="art" value="umkehren"><span><img src="./menue/umkehren.webp" alt="" width="480" height="270" loading="lazy"><b>Wenden</b><small>Auf enger Straße umdrehen</small></span></label>
       <label data-gruppe="parken"><input type="radio" name="art" value="ecke"><span><img src="./menue/ecke.webp" alt="" width="480" height="270" loading="lazy"><b>Um die Ecke</b><small>Rückwärts nach rechts abbiegen</small></span></label>
@@ -70,7 +73,7 @@
       <label id="f-lage" hidden>Lage<select id="englage"><option value="">Überraschung</option></select></label>
       <label id="f-richtung" class="breit" hidden>Richtung<select id="richtung"><option value="">Von der Gartenstraße zum Südbahnhof</option><option value="1">Vom Südbahnhof zur Gartenstraße</option></select></label>
       <details id="f-wetter"><summary><small>Wetter und Verkehr</small><span id="wtext"></span></summary><div>
-      <label>Wetter<select data-e="wetter"><option value="sonne">Sonnig</option><option value="wolken">Bewölkt</option><option value="regen">Regen</option><option value="gewitter">Gewitter</option><option value="nebel">Nebel</option><option value="schnee">Schnee</option><option value="glatteis">Glatteis</option><option value="wind">Starker Wind</option><option value="zufall">Zufall</option><option value="jetzt">Wie gerade in Frankfurt</option></select></label>
+      <label>Wetter<select data-e="wetter"><option value="sonne">Sonnig</option><option value="wolken">Bewölkt</option><option value="regen">Regen</option><option value="gewitter">Gewitter</option><option value="nebel">Nebel</option><option value="schnee">Schnee</option><option value="glatteis">Glatteis</option><option value="wind">Starker Wind</option><option value="zufall">Zufall</option><option value="wechselhaft">Wechselhaft</option><option value="jetzt">Wie gerade in Frankfurt</option></select></label>
       <label>Tageszeit<select data-e="zeit"><option value="morgen">Morgen</option><option value="tag">Tag</option><option value="abend">Abend</option><option value="nacht">Nacht</option></select></label>
       <label>Verkehr<select data-e="verkehr"><option value="0.4">Wenig</option><option value="1">Normal</option><option value="1.4">Viel</option></select></label>
       </div></details>
@@ -87,6 +90,8 @@
       <details><summary>Sitz und Spiegel einstellen</summary><div class="stellen">
       <label class="regler">Sitz, tief bis hoch<input type="range" id="g-sitz" min="-8" max="8" step="1"></label>
       <label class="regler">Sitz, hinten bis vorn<input type="range" id="g-vor" min="-10" max="10" step="1"></label>
+      <label class="regler">Rückenlehne, steil bis flach<input type="range" id="g-lehne" min="-8" max="8" step="1"></label>
+      <label class="regler">Lenkrad, weit weg bis nah<input type="range" id="g-lenkradweit" min="-4" max="4" step="0.5"></label>
       <label class="regler">Lenkrad, tief bis hoch<input type="range" id="g-lenkrad" min="-3" max="3" step="0.5"></label>
       <label class="regler">Linker Spiegel, innen bis außen<input type="range" id="g-links" min="-15" max="15" step="1"></label>
       <label class="regler">Linker Spiegel, tief bis hoch<input type="range" id="g-hoch" min="-26" max="10" step="1"></label>
@@ -135,9 +140,9 @@
 
   <section id="t-fortschritt" role="tabpanel" aria-labelledby="r-fortschritt" class="bogen" hidden>
     <div class="ganz"><dl id="fzahlen"></dl><div id="fnaechste"><span><small>Als Nächstes</small><b id="stand"></b></span><button id="fweiterueben" class="haupt" hidden>Jetzt üben</button></div></div>
-    <div class="spalte"><h2>Letzte Fahrten</h2><ul id="ffahrten" class="reihen"></ul></div>
+    <div class="spalte"><h2>Letzte Fahrten</h2><ul id="ffahrten" class="reihen"></ul><details id="fahrt-vergleich" hidden><summary>Zwei Fahrten vergleichen</summary><div><label>Erste Fahrt<select id="vglA"></select></label><label>Zweite Fahrt<select id="vglB"></select></label><table id="gespeicherter-vergleich"></table></div></details><p id="filmhinweis" class="klein" hidden>Die Filme liegen nur auf diesem Gerät. <button id="gespeicherte-alle" class="textknopf">Alle Filme löschen</button></p></div>
     <div class="spalte"><h2>Häufigste Fehler</h2><ul id="ffehler" class="reihen"></ul></div>
-    <div class="spalte"><h2>Stellen zum Wiederholen</h2><ul id="stellen"></ul><p id="fstufen" class="klein"></p></div>
+    <div class="spalte"><h2>Stellen zum Wiederholen</h2><ul id="stellen"></ul><h2>Fragen zum Wiederholen</h2><ul id="frage-stellen"></ul><p id="fstufen" class="klein"></p></div>
   </section>
 
   <section id="t-geraete" role="tabpanel" aria-labelledby="r-geraete" class="bogen" hidden>
@@ -182,6 +187,9 @@
     <label class="schalter"><span><b>Tempo auch in der Frontscheibe</b>Sonst liest du es am Tacho ab, wie im echten Auto</span><input type="checkbox" data-e="tempohud"></label>
     <label class="schalter"><span><b>Erlaubtes Tempo anzeigen</b></span><input type="checkbox" data-e="limit"></label>
     <label class="schalter"><span><b>Hilfen anzeigen</b>Karte, Tipps und markierte Parkfläche</span><input type="checkbox" data-e="hilfe"></label>
+    <label class="schalter"><span><b>Einparkhilfe</b>Abstände, Blick von oben und Rückfahrkamera im Auto-Bildschirm. Auch mit der Taste U</span><input type="checkbox" data-e="parkhilfe"></label>
+    <label class="schalter"><span><b>Töne der Einparkhilfe</b></span><input type="checkbox" data-e="parkton"></label>
+    <label class="regler">Markierte Parklücke, Stärke<input type="range" data-e="marke" min="0" max="1" step="0.05"></label>
     <label class="schalter"><span><b>Starthilfe</b>Checkliste bis zum Losfahren</span><input type="checkbox" data-e="starthilfe"></label>
     <label class="schalter"><span><b>Tastenliste</b>Oben rechts: welche Taste oder welcher Knopf was macht</span><input type="checkbox" data-e="tastenliste"></label>
     <label class="schalter"><span><b>Nur das Cockpit</b>Keine Anzeigen über dem Bild. Tempo siehst du im Auto, den Weg in der Frontscheibe</span><input type="checkbox" data-e="pur"></label>
@@ -242,10 +250,10 @@
     <div id="s-wahl" role="group" aria-label="Was möchtest du einstellen?"><button type="button" data-t="sitz">Sitz</button><button type="button" data-t="innen">Innen</button><button type="button" data-t="links">Links</button><button type="button" data-t="rechts">Rechts</button></div>
     <div id="s-kreuz"><button type="button" data-t="auf" aria-label="Hoch">↑</button><button type="button" data-t="ein" aria-label="Nach links">←</button><button type="button" data-t="aus" aria-label="Nach rechts">→</button><button type="button" data-t="ab" aria-label="Runter">↓</button></div>
     <p id="s-tipp"></p>
-    <div class="los"><button type="button" data-t="heizung">Spiegelheizung</button><button type="button" id="s-absenk" aria-pressed="true" hidden>Bordsteinblick</button><button type="button" data-t="werk">Zurücksetzen</button><button type="button" data-t="sichern" class="haupt">Speichern</button><button type="button" id="s-zu">Fertig</button></div>
+    <div class="los"><button type="button" data-t="heizung">Spiegelheizung</button><button type="button" data-t="klappen" aria-label="Spiegel an- oder ausklappen">Anklappen</button><button type="button" id="s-absenk" aria-pressed="true" hidden>Bordsteinblick</button><button type="button" data-t="werk">Zurücksetzen</button><button type="button" data-t="sichern" class="haupt">Speichern</button><button type="button" id="s-zu">Fertig</button></div>
   </section>
   <p id="ladehinweis" role="status" hidden>Die Straße lädt noch. Es geht gleich weiter.</p>
-  <div id="karte"><canvas width="360" height="360"></canvas><span id="strasse"></span></div>
+  <div id="karte"><canvas width="360" height="360"></canvas><canvas id="parkblick" width="300" height="360" hidden aria-label="Einparkhilfe: Abstände rund ums Auto"></canvas><span id="strasse"></span></div>
   <div id="tacho"><div id="regel" hidden><img id="rbild" alt="" hidden><span id="rampel" hidden><i></i><i></i><i></i></span><b id="rm"></b><small id="rtext"></small></div><div id="limit">30</div><div id="tempo"><b id="kmh">0</b><span id="einheit">km/h</span></div><b id="gang" hidden></b><div id="hweg" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path id="hpfeil"/></svg><b id="hm"></b></div></div>
   <div id="pedale" aria-hidden="true"><i class="bl" id="bl">◀</i><span id="pb" class="pedal"><i></i></span><div id="lenkbalken"><i></i></div><span id="pg" class="pedal"><i></i></span><i class="bl" id="br">▶</i></div>
   <div id="blick"><video muted playsinline></video><ol id="routine"><li data-g="innen">Innenspiegel</li><li data-g="spiegel">Außenspiegel</li><li data-g="schulter">Schulterblick</li></ol><p id="blicktext">Geradeaus</p></div>
@@ -293,7 +301,7 @@
     <div id="fmspur"><svg id="fmkurve" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"></svg><div id="fmmarken"></div><input type="range" id="fmzeit" aria-label="Zeitpunkt der Fahrt"></div>
     <p id="fmlegende"><i class="tempo"></i>Dein Tempo <i class="grenze"></i>Erlaubt <i class="bremse"></i>Gebremst <i class="schwer"></i>Schwerer Fehler <i class="mittel"></i>Fehler <i class="gut"></i>Gut gemacht</p></div></section>
 
-<section id="bericht" class="decke" hidden><div class="karte"><h2 id="urteil"></h2><dl id="fakten" hidden></dl><p id="zahlen"></p>
+<section id="bericht" class="decke" hidden><div class="karte"><p id="bericht-meta" class="klein"></p><h2 id="urteil"></h2><dl id="fakten" hidden></dl><p id="zahlen"></p>
   <div id="lob" hidden><div id="lwichtig"><small>Das bringt dich am meisten weiter</small><b id="lbesser"></b><span id="ltipp"></span><button id="lueben" class="haupt">Diese Stelle üben</button></div><p id="lgut"></p></div>
   <div id="fallbox" hidden><p id="ftipp"></p><svg id="fstrahl" viewBox="0 -4 604 190" role="img" aria-label="Zeitstrahl: Blick, Radfahrer, Blinker, Bremse, Kopf und Lenkung"></svg><input type="range" id="fzeit" aria-label="Zeitpunkt">
     <div class="los"><button id="fspiel">Anhalten</button><button id="foben">Von oben</button><button id="finnen">Vom Fahrersitz</button></div><div id="fsprung"></div><p id="fmess" class="klein"></p>
@@ -304,7 +312,7 @@
   <div id="vergleich" hidden><table id="vtab"></table><p class="klein">Alle Autos starten vor derselben Lücke, mit der Hinterachse an derselben Stelle und demselben Verkehr.</p><div class="los"><select id="vauto" aria-label="Nächstes Auto"></select><button id="vnoch">Mit diesem Auto wiederholen</button></div></div>
   <details id="d-fehler"><summary id="dfehler"></summary><canvas id="plan" width="900" height="520"></canvas><ol id="fehler"></ol></details>
   <details id="d-plan"><summary>Auswertung und Trainingsplan</summary><div id="bereiche" hidden></div><div id="tplan" hidden><h3>Das übst du als Nächstes</h3><ol></ol></div><p id="vorher" hidden></p></details>
-  <div class="los" id="bericht-los"><button id="nochmal" class="haupt">Zurück zur Auswahl</button><button id="ganze" hidden>Ganze Fahrt ansehen</button><button id="passend">Passende Fragen üben</button></div>
+  <div class="los" id="bericht-los"><button id="nochmal" class="haupt">Zurück zur Auswahl</button><button id="ganze" hidden>Ganze Fahrt ansehen</button><button id="bericht-drucken">Drucken oder als PDF sichern</button><button id="passend">Fragen zu deinen Fehlern</button></div>
   <p class="klein">Übungswertung, keine amtliche Bewertung. Fragen und Karte können vom Original abweichen.</p></div></section>
 <dialog id="konto" aria-labelledby="kontotitel">
   <h2 id="kontotitel">Probefahrt</h2>
