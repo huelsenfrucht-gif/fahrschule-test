@@ -4,16 +4,20 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>Fahrschule Frankfurt</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23101316'/><path d='M9 7h4v15h10v4H9z' fill='%234b8dff'/></svg>">
-  <script type="module" crossorigin src="./assets/haupt-DejdEgWz.js"></script>
+  <script type="module" crossorigin src="./assets/haupt-D_cV_MJz.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
   <link rel="modulepreload" crossorigin href="./assets/wolke-8DI-laWM.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
-  <link rel="stylesheet" crossorigin href="./assets/haupt-CqXMN5Pg.css">
+  <link rel="stylesheet" crossorigin href="./assets/haupt-q4aNMFo7.css">
 </head>
 <body class="start web" data-reiter="start">
 <canvas id="welt"></canvas>
 <div id="laden"><div><b>Frankfurt wird geladen</b><div class="lauf"><i id="balken"></i></div></div></div>
 
+<pre id="messung" aria-hidden="true" hidden></pre>
+<section id="einstieg" role="dialog" aria-modal="true" aria-labelledby="e-titel" hidden><div class="e-innen">
+  <div id="e-punkte" role="img"><i></i><i></i><i></i><i></i></div><h1 id="e-titel"></h1><p id="e-satz"></p><div id="e-feld"></div>
+  <div class="e-fuss"><button type="button" id="e-weiter" class="haupt">Weiter</button><button type="button" id="e-zurueck">Zurück</button><button type="button" id="e-spaeter">Später einrichten</button></div></div></section>
 <main id="start">
   <header id="oben"><b id="marke">Fahrschule Frankfurt</b>
   <nav id="reiter" role="tablist" aria-label="Bereiche">
@@ -24,7 +28,7 @@
     <picture id="titelbild"><source media="(min-width:2000px),(min-resolution:1.5dppx) and (min-width:1100px)" srcset="titel/frankfurt-3840.webp"><img src="./titel/frankfurt-1920.webp" alt="Ein weißes Fahrschulauto fährt über eine Brücke auf die Frankfurter Skyline zu" width="1920" height="1080" fetchpriority="high"></picture>
     <div id="willkommen"><h1>Fahrschule Frankfurt</h1><p>Üb in Frankfurt, bis die Prüfung sich leicht anfühlt.</p>
       <div id="wege"><button type="button" data-weg="stunde"><b>Fahrstunde</b><small>Mit Fahrlehrer, Pfeilen und Tipps</small></button><button type="button" data-weg="pruefhilfe"><b>Prüfung mit Hilfe</b><small>Prüfer im Auto, Pfeile auf der Straße</small></button><button type="button" data-weg="pruefung"><b>Prüfung wie echt</b><small>Nur Ansagen, Fehler erst am Ende</small></button><button type="button" data-weg="frei"><b>Frei fahren</b><small>Such dir auf der Karte ein Ziel aus</small></button></div>
-      <button type="button" id="swieder" class="haupt" hidden></button><p id="stand1"></p></div>
+      <button type="button" id="swieder" class="haupt" hidden></button><div id="kontomenue" class="los" hidden><button type="button" id="kontoauf">Probefahrt-Konto</button><button type="button" id="probefort" hidden>Probefahrt fortsetzen</button></div><p id="stand1"></p></div>
     <p id="privat">Private Testversion. Keine offizielle App der Fahrschule.</p>
   </section>
 
@@ -138,18 +142,20 @@
   </section>
 
   <section id="t-geraete" role="tabpanel" aria-labelledby="r-geraete" class="bogen" hidden>
-    <div class="spalte"><h2>Verbinden</h2>
+    <div class="spalte"><h2>Lenken</h2>
     <ul class="geraete">
-      <li id="g-brille"><div><b>Meta Quest</b><span></span></div><button>Verbinden</button></li>
-      <li id="g-handy"><div><b>Handy als Lenkrad</b><span></span></div><button>Verbinden</button></li>
-      <li id="g-rad"><div><b>Echtes Lenkrad oder Gamepad</b><span></span></div><button>Anlernen</button></li>
+      <li id="g-rad"><div><b>Lenkrad oder Gamepad</b><span></span></div><button>Einrichten</button></li>
+      <li id="g-handy"><div><b>Handy oder iPad</b><span></span></div><button>Verbinden</button></li>
       <li id="g-tausch" class="an" hidden><div><b>Rollen tauschen</b><span>Hier wird das Lenkrad, dort der Bildschirm</span></div><button>Tauschen</button></li>
     </ul>
-    <details><summary>Weitere Geräte</summary><ul class="geraete">
-      <li id="g-halter"><div><b>Handy als VR-Brille</b><span></span></div><button>Verbinden</button></li>
+    <h2>Sehen</h2>
+    <ul class="geraete">
+      <li id="g-brille"><div><b>Meta Quest</b><span></span></div><button>Verbinden</button></li>
+      <li id="g-halter"><div><b>Handy in einer VR-Brille</b><span></span></div><button>Verbinden</button></li>
       <li id="g-kamera"><div><b>Kamera für deinen Blick</b><span></span></div><button>Einschalten</button></li>
       <li id="g-vergessen" hidden><div><b>Gekoppelte Geräte</b><span>Alle trennen. Danach braucht jedes Gerät einen neuen Code</span></div><button>Vergessen</button></li>
-    </ul><p class="klein">Das Kamerabild bleibt auf diesem Gerät und wird nicht gespeichert. In der Brille ist die Kamera aus.</p></details>
+    </ul><p class="klein">Das Kamerabild bleibt auf diesem Gerät und wird nicht gespeichert. In der Brille ist die Kamera aus.</p>
+    <div class="los"><button id="g-einstieg">Schritt für Schritt einrichten</button></div>
     </div><div class="spalte"><h2>Ausprobieren</h2>
     <p>Lenk und tritt die Pedale. Hier siehst du sofort, was ankommt.</p>
     <dl id="balkenfeld"><div><dt>Lenkung</dt><dd id="b-lenk" class="mitte"><i></i><span></span></dd></div><div><dt>Gas</dt><dd id="b-gas"><i></i><span></span></dd></div><div><dt>Bremse</dt><dd id="b-bremse"><i></i><span></span></dd></div><div><dt>Blick</dt><dd id="b-blick"></dd></div></dl>
@@ -161,8 +167,8 @@
       <label>Gas, Bremse<select data-e="pedale"><option value="auto">Automatisch</option><option value="tasten">Tastatur</option><option value="maus">Maus</option><option value="handy">Handy, iPad</option><option value="lenkrad">Pedale</option><option value="brille">Quest-Controller</option></select></label>
       <label>Kupplung<select data-e="gang"><option value="auto">Automatisch</option><option value="tasten">Tastatur</option><option value="lenkrad">Lenkrad</option></select></label></div>
     <p id="satztext" class="klein"></p><div class="los"><button id="diagnose">Diagnose kopieren</button></div></details>
-    </div><div class="spalte"><h2>Knöpfe selbst wählen</h2><div id="knoepfe"></div>
-    <p class="klein nurtasten">Immer gleich: Esc macht Pause. Mit der Maus als Lenkrad bremst die linke Taste, die rechte gibt Gas.</p></div>
+    </div><div class="spalte"><h2>Knöpfe</h2><details id="d-knoepfe"><summary>Knöpfe ansehen und ändern</summary><div id="knoepfe"></div>
+    <p class="klein nurtasten">Immer gleich: Esc macht Pause. Mit der Maus als Lenkrad bremst die linke Taste, die rechte gibt Gas.</p></details></div>
   </section>
 
   <section id="t-einst" role="tabpanel" aria-labelledby="r-einst" class="bogen" hidden>
@@ -194,8 +200,10 @@
     </details>
     </div><div class="spalte">
     <h2>Bild</h2>
-    <div class="felder"><label>Bildqualität<select data-e="guete"><option value="schoen">Schön</option><option value="normal">Normal</option><option value="schnell">Schnell</option></select></label><label>Jahreszeit<select data-e="jahr"><option value="fruehling">Frühling</option><option value="sommer">Sommer</option><option value="herbst">Herbst</option><option value="winter">Winter</option></select></label></div>
+    <div class="felder"><label>Bildqualität<select data-e="guete"><option value="auto">Automatisch (empfohlen)</option><option value="maxfps">So flüssig wie möglich</option><option value="leistung">Flüssig</option><option value="ausgewogen">Ausgewogen</option><option value="qualitaet">Schön</option><option value="ultra">Ultra</option><option value="eigene">Eigene Einstellung</option></select></label><label>Jahreszeit<select data-e="jahr"><option value="fruehling">Frühling</option><option value="sommer">Sommer</option><option value="herbst">Herbst</option><option value="winter">Winter</option></select></label></div>
     <label class="regler">Blickwinkel<input type="range" data-e="weite" min="70" max="105" step="1"></label>
+    <div id="geigene" hidden><label class="regler">Schärfe<input type="range" data-e="eschaerfe" min="0.5" max="2" step="0.05"></label><div class="felder"><label>Schatten<select data-e="eschatten"><option value="1024">Einfach</option><option value="2048">Mittel</option><option value="4096">Fein</option></select></label></div><label class="schalter"><span><b>Spiegel mit voller Bildrate</b></span><input type="checkbox" data-e="espiegel"></label></div>
+    <label class="schalter"><span><b>Leistungsanzeige</b><small>Bilder pro Sekunde und mehr. Auch mit F3</small></span><input type="checkbox" data-e="messung"></label>
     <div class="los"><button class="voll">Vollbild</button></div>
     <h2>Ton</h2>
     <div class="felder"><label>Prüfer<select data-e="sprecher"><option value="mann">Männerstimme</option><option value="system">Stimme des Computers</option><option value="aus">Keine Stimme</option></select></label><label>Sprechtempo<select data-e="tempo"><option value="0.88">Langsam</option><option value="1">Normal</option><option value="1.15">Schnell</option></select></label></div>
@@ -266,7 +274,12 @@
   <p class="klein">Das machst du nur einmal. Leg die Seite in der Brille als Lesezeichen ab, dann verbindet sie sich ab jetzt von selbst.</p>
   <div class="los"><button id="quzu">Schließen</button><a id="qusend" class="knopf" target="_blank" rel="noopener noreferrer">Seite an die Quest schicken</a></div></div></section>
 
-<section id="lernrad" class="decke" hidden><div class="karte" role="dialog" aria-modal="true" aria-labelledby="ltitel"><h2 id="ltitel"></h2><p id="ltext"></p><div class="strahl" id="lbalken" aria-hidden="true"></div><div class="los" id="lgrad" hidden><button data-grad="900">Mehr als eine Umdrehung</button><button data-grad="360">Etwa eine Umdrehung</button><button data-grad="270">Weniger als eine Umdrehung</button></div><div class="los"><button id="lweiter">Überspringen</button><button id="lab">Abbrechen</button></div></div></section>
+<section id="lernrad" class="decke" hidden><div class="karte" role="dialog" aria-modal="true" aria-labelledby="ltitel">
+  <h2 id="ltitel" tabindex="-1" aria-live="polite"></h2><p id="ltext"></p>
+  <div id="lwahl" class="los" hidden><label>Funktion<select id="lfunktion"></select></label><button id="leinzel">Einzeln einrichten</button><button id="lalles">Alles neu einrichten</button></div>
+  <div class="strahl" id="lbalken" aria-hidden="true"><i class="re"></i></div><p id="lstatus" class="klein" role="status"></p>
+  <div class="los"><button id="lzurueck">Zurück</button><button id="lweiter">Überspringen</button><button id="lspeichern" class="haupt">Speichern</button><button id="lab">Abbrechen</button></div>
+</div></section>
 
 <section id="film" hidden>
   <header><button type="button" id="fmzu">Zum Bericht</button><div id="fmsicht" role="group" aria-label="Kamera"><button type="button" data-sicht="innen">Fahrersitz</button><button type="button" data-sicht="aussen">Hinter dem Auto</button><button type="button" data-sicht="oben">Von oben</button></div><button type="button" id="fmgerade">Blick zurück nach vorn</button></header>
@@ -291,6 +304,21 @@
   <details id="d-plan"><summary>Auswertung und Trainingsplan</summary><div id="bereiche" hidden></div><div id="tplan" hidden><h3>Das übst du als Nächstes</h3><ol></ol></div><p id="vorher" hidden></p></details>
   <div class="los" id="bericht-los"><button id="nochmal" class="haupt">Zurück zur Auswahl</button><button id="ganze" hidden>Ganze Fahrt ansehen</button><button id="passend">Passende Fragen üben</button></div>
   <p class="klein">Übungswertung, keine amtliche Bewertung. Fragen und Karte können vom Original abweichen.</p></div></section>
+<dialog id="konto" aria-labelledby="kontotitel">
+  <h2 id="kontotitel">Probefahrt</h2>
+  <form id="kontomail" hidden>
+    <label>E-Mail-Adresse<input type="email" name="mail" autocomplete="email" maxlength="254" required></label>
+    <label class="schalter"><span>Ich bin einverstanden, dass meine E-Mail-Adresse zur Anmeldung und für den einmaligen Versand eines Codes verwendet wird.</span><input type="checkbox" required></label>
+    <button class="haupt">Code senden</button>
+  </form>
+  <form id="kontocode" hidden>
+    <label>Code aus der E-Mail<input inputmode="numeric" name="code" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+    <div class="los"><button class="haupt">Anmelden</button><button type="button" id="kontoandere">Neuen Code anfordern</button></div>
+  </form>
+  <p role="status"></p>
+  <div id="kontoaktionen" class="los" hidden><button type="button" id="kontolos" class="haupt" hidden></button><button type="button" id="kontoab">Abmelden</button><button type="button" id="kontoweg">Konto löschen</button></div>
+  <button type="button" id="kontozu">Schließen</button>
+</dialog>
 <footer><details><summary>© OpenStreetMap-Mitwirkende und weitere Quellen</summary><p>Titelbild: Skyline-Foto von Marco Almbauer (<a href="https://commons.wikimedia.org/wiki/File:Skyline_Frankfurt_am_Main_2019.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC0), Auto und Brücke selbst gebaut. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL): Straßen, Schilder, Bäume, Läden. Hessische Verwaltung für Bodenmanagement und Geoinformation: 3D-Gebäude, Höhenmodelle und Luftbild. Stadt Frankfurt am Main, „Baumkataster OP“ (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">Datenlizenz Deutschland Namensnennung 2.0</a>): Straßenbäume, Daten verändert. Autobahn GmbH: Baustellen. Aktuelles Wetter: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). „Car Concept“: Eric Chadwick, Darmstadt Graphics Group, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, Fenster und Farben angepasst.</p><p>Weitere 3D-Autos von Sketchfab, alle <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, verkleinert, Logos und Beschriftung entfernt: „Honda E (Detailed Interior) 2021“ von Alex Murias, „Mercedes E Class W212“ von Peter_D, „Golf R32“ von Nick Broad, „Volvo S90 Recharge (Free)“ von lazercar, „OPEL Astra GTC 2012“ von Comrade1280, „Audi A4 B5.5 Avant“ von Tomaso, „Dacia Duster Low Poly“ von solid3DDD, „2015 Hyundai Tucson“ und „2014 Fiat Ducato“ von razor24, „indonesian bus Ecoline“ von agungkuncoro13021986, „DAF XF 95“ von Kabourek Roman, „Generic passenger car pack“ von Comrade1280, „Smart By Material“ von Beztao centro de diseño, „Maintenance vehicles“ von ondrasaur, „125cc Naked Motorcycle“ von Peter Tilley. Keine Verbindung zu den Herstellern. Straßen- und Putzoberflächen: Poly Haven (CC0). Menschen: MakeHuman (CC0). Ein Teil der geparkten Autos ist nach den Parkangaben in OpenStreetMap aufgestellt, der Rest geschätzt.</p></details></footer>
 </body>
 </html>
