@@ -4,11 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>Fahrschule Frankfurt</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23101316'/><path d='M9 7h4v15h10v4H9z' fill='%234b8dff'/></svg>">
-  <script type="module" crossorigin src="./assets/haupt-BvEtdqoC.js"></script>
+  <script type="module" crossorigin src="./assets/haupt-AbTPUM9F.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BnyTyFZV.js">
   <link rel="modulepreload" crossorigin href="./assets/wolke-8DI-laWM.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
-  <link rel="stylesheet" crossorigin href="./assets/haupt-q4aNMFo7.css">
+  <link rel="stylesheet" crossorigin href="./assets/haupt-k2S0PW9k.css">
 </head>
 <body class="start web" data-reiter="start">
 <canvas id="welt"></canvas>
@@ -27,7 +27,7 @@
   <section id="t-start" role="tabpanel" aria-labelledby="r-start">
     <picture id="titelbild"><source media="(min-width:2000px),(min-resolution:1.5dppx) and (min-width:1100px)" srcset="titel/frankfurt-3840.webp"><img src="./titel/frankfurt-1920.webp" alt="Ein weißes Fahrschulauto fährt über eine Brücke auf die Frankfurter Skyline zu" width="1920" height="1080" fetchpriority="high"></picture>
     <div id="willkommen"><h1>Fahrschule Frankfurt</h1><p>Üb in Frankfurt, bis die Prüfung sich leicht anfühlt.</p>
-      <div id="wege"><button type="button" data-weg="stunde"><b>Fahrstunde</b><small>Mit Fahrlehrer, Pfeilen und Tipps</small></button><button type="button" data-weg="pruefhilfe"><b>Prüfung mit Hilfe</b><small>Prüfer im Auto, Pfeile auf der Straße</small></button><button type="button" data-weg="pruefung"><b>Prüfung wie echt</b><small>Nur Ansagen, Fehler erst am Ende</small></button><button type="button" data-weg="frei"><b>Frei fahren</b><small>Such dir auf der Karte ein Ziel aus</small></button></div>
+      <div id="wege"><button type="button" data-weg="stunde"><b>Fahrstunde</b><small>Mit Fahrlehrer, Pfeilen und Tipps</small></button><button type="button" data-weg="pruefhilfe"><b>Prüfung mit Hilfe</b><small>Prüfer im Auto, kurzer Pfeil nach jeder Ansage</small></button><button type="button" data-weg="pruefung"><b>Prüfung wie echt</b><small>Nur Ansagen, Fehler erst am Ende</small></button><button type="button" data-weg="frei"><b>Frei fahren</b><small>Such dir auf der Karte ein Ziel aus</small></button></div>
       <button type="button" id="swieder" class="haupt" hidden></button><div id="kontomenue" class="los" hidden><button type="button" id="kontoauf">Probefahrt-Konto</button><button type="button" id="probefort" hidden>Probefahrt fortsetzen</button></div><p id="stand1"></p></div>
     <p id="privat">Private Testversion. Keine offizielle App der Fahrschule.</p>
   </section>
@@ -89,9 +89,9 @@
       <label class="regler">Sitz, hinten bis vorn<input type="range" id="g-vor" min="-10" max="10" step="1"></label>
       <label class="regler">Lenkrad, tief bis hoch<input type="range" id="g-lenkrad" min="-3" max="3" step="0.5"></label>
       <label class="regler">Linker Spiegel, innen bis außen<input type="range" id="g-links" min="-15" max="15" step="1"></label>
-      <label class="regler">Linker Spiegel, tief bis hoch<input type="range" id="g-hoch" min="-10" max="10" step="1"></label>
+      <label class="regler">Linker Spiegel, tief bis hoch<input type="range" id="g-hoch" min="-26" max="10" step="1"></label>
       <label class="regler">Rechter Spiegel, innen bis außen<input type="range" id="g-rechts" min="-15" max="15" step="1"></label>
-      <label class="regler">Rechter Spiegel, tief bis hoch<input type="range" id="g-hochr" min="-10" max="10" step="1"></label>
+      <label class="regler">Rechter Spiegel, tief bis hoch<input type="range" id="g-hochr" min="-26" max="10" step="1"></label>
       <label class="regler">Innenspiegel, links bis rechts<input type="range" id="g-innen" min="-12" max="12" step="1"></label>
       <label class="regler">Innenspiegel, tief bis hoch<input type="range" id="g-innenh" min="-8" max="8" step="1"></label>
       <button id="gnormal">Auf normal stellen</button><p class="klein">Steig ein, dann siehst du beim Einstellen gleich, was der Spiegel zeigt.</p></div></details>
@@ -103,9 +103,8 @@
 
   <section id="t-lernen" aria-label="Prüfung und Theorie" class="bogen" hidden>
     <div class="spalte"><h2>Praktische Prüfung</h2>
-    <div class="zeilen">
-      <button data-pruef="stadt"><b>Prüfungsfahrt in der Stadt</b>Etwa 30 Minuten. Fehler siehst du erst am Ende</button>
-      <button data-pruef="voll"><b>Prüfungsfahrt mit Autobahn</b>Etwa 60 Minuten</button>
+    <label class="schalter"><span><b>Mit Hilfe</b>Kurzer Pfeil nach jeder Ansage und Tipps bei Fehlern</span><input type="checkbox" id="pruefmithilfe"></label>
+    <div class="zeilen" id="pruefarten">
       <button data-pruef="aufgaben"><b>Alle Grundaufgaben</b>Parken, Wenden, Gefahrbremsung auf einer Fahrt</button>
     </div>
     <div class="los"><button id="zuruebung">Zurück zu den Übungen</button></div>
@@ -179,7 +178,8 @@
     <label class="schalter"><span><b>Licht und Wischer automatisch</b>Aus: Du schaltest selbst</span><input type="checkbox" data-e="licht"></label>
     <div class="felder"><label>Hindernisse unterwegs<select data-e="alltag"><option value="0">Keine</option><option value="0.05">Selten</option><option value="0.12">Wie im Alltag</option><option value="0.3">Oft</option></select></label><label>Gefahrentraining<select data-e="gefahr"><option value="0">Ruhig</option><option value="1">Normal</option><option value="2">Anspruchsvoll</option></select></label></div>
     <h2>Hilfen im Bild</h2>
-    <div class="felder"><label>Pfeile auf der Straße<select data-e="navi"><option value="immer">Immer</option><option value="abbiegen">Nur vor dem Abbiegen</option><option value="aus">Aus</option></select></label></div>
+    <div class="felder"><label>Pfeile auf der Straße<select data-e="navi"><option value="immer">Immer</option><option value="abbiegen">Nur vor dem Abbiegen</option><option value="kurz">Nur kurz nach der Ansage</option><option value="aus">Aus</option></select></label></div>
+    <label class="schalter"><span><b>Tempo auch in der Frontscheibe</b>Sonst liest du es am Tacho ab, wie im echten Auto</span><input type="checkbox" data-e="tempohud"></label>
     <label class="schalter"><span><b>Erlaubtes Tempo anzeigen</b></span><input type="checkbox" data-e="limit"></label>
     <label class="schalter"><span><b>Hilfen anzeigen</b>Karte, Tipps und markierte Parkfläche</span><input type="checkbox" data-e="hilfe"></label>
     <label class="schalter"><span><b>Starthilfe</b>Checkliste bis zum Losfahren</span><input type="checkbox" data-e="starthilfe"></label>
@@ -188,9 +188,11 @@
     <details><summary>In der Prüfungsfahrt</summary>
     <label class="schalter"><span><b>Gespräch vor der Prüfung</b>Begrüßung, Ausweis und drei Fragen am Auto</span><input type="checkbox" data-e="gespraech"></label>
     <label class="schalter"><span><b>Starthilfe in der Prüfung</b>Nur den Knopf für den Motor zeigen</span><input type="checkbox" data-e="startpruefung"></label>
-    <label class="schalter"><span><b>Auch in der Prüfungsfahrt</b>In der echten Prüfung gibt es keine Pfeile, nur Ansagen</span><input type="checkbox" data-e="navipruef"></label>
+    <div class="felder"><label>Pfeile in der Prüfung mit Hilfe<select data-e="navihilf"><option value="kurz">Kurz nach der Ansage</option><option value="abbiegen">Vor dem Abbiegen</option><option value="immer">Immer</option><option value="aus">Aus</option></select></label>
+    <label>Pfeile in der Prüfung wie echt<select data-e="naviecht"><option value="aus">Aus, wie in echt</option><option value="kurz">Kurz nach der Ansage</option><option value="abbiegen">Vor dem Abbiegen</option></select></label></div>
     </details>
     <details><summary>Pfeile und Karte anpassen</summary>
+    <label class="regler">Kurzer Pfeil bleibt, in Sekunden<input type="range" data-e="navidauer" min="3" max="5" step="0.5"></label>
     <label class="regler">Deckkraft<input type="range" data-e="navideck" min="0" max="1" step="0.05"></label>
     <label class="regler">Helligkeit<input type="range" data-e="navihell" min="0" max="1" step="0.05"></label>
     <label class="regler">Größe<input type="range" data-e="navigross" min="0" max="1" step="0.05"></label>
@@ -240,7 +242,7 @@
     <div id="s-wahl" role="group" aria-label="Was möchtest du einstellen?"><button type="button" data-t="sitz">Sitz</button><button type="button" data-t="innen">Innen</button><button type="button" data-t="links">Links</button><button type="button" data-t="rechts">Rechts</button></div>
     <div id="s-kreuz"><button type="button" data-t="auf" aria-label="Hoch">↑</button><button type="button" data-t="ein" aria-label="Nach links">←</button><button type="button" data-t="aus" aria-label="Nach rechts">→</button><button type="button" data-t="ab" aria-label="Runter">↓</button></div>
     <p id="s-tipp"></p>
-    <div class="los"><button type="button" data-t="heizung">Spiegelheizung</button><button type="button" data-t="werk">Zurücksetzen</button><button type="button" data-t="sichern" class="haupt">Speichern</button><button type="button" id="s-zu">Fertig</button></div>
+    <div class="los"><button type="button" data-t="heizung">Spiegelheizung</button><button type="button" id="s-absenk" aria-pressed="true" hidden>Bordsteinblick</button><button type="button" data-t="werk">Zurücksetzen</button><button type="button" data-t="sichern" class="haupt">Speichern</button><button type="button" id="s-zu">Fertig</button></div>
   </section>
   <p id="ladehinweis" role="status" hidden>Die Straße lädt noch. Es geht gleich weiter.</p>
   <div id="karte"><canvas width="360" height="360"></canvas><span id="strasse"></span></div>
@@ -263,7 +265,7 @@
 
 <section id="technik" hidden><canvas id="tbild"></canvas>
   <nav><button data-ort="aussen">Außen</button><button data-ort="motor">Motorraum</button><button data-ort="innen">Cockpit</button><button id="tpruef">Prüferfragen starten</button><button id="tzu">Zurück</button></nav>
-  <aside><h2 id="tname">Tippe ein Teil an</h2><p id="twas">Drehen: ziehen. Näher heran: scrollen.</p><div id="tliste"></div></aside></section>
+  <aside><p id="tmotor" hidden></p><h2 id="tname">Tippe ein Teil an</h2><p id="twas">Drehen: ziehen. Näher heran: scrollen.</p><div id="tskala" hidden><span>MIN</span><span>MAX</span></div><button id="tmessen" class="haupt" hidden></button><div id="tliste"></div></aside></section>
 
 <section id="qr" class="decke" hidden><div class="karte" role="dialog" aria-modal="true" aria-labelledby="qrtitel"><h2 id="qrtitel"></h2><div class="qrzeile"><div id="qrbild"></div><div><p id="qrwas"></p><p id="qrkurz"></p></div></div><p id="qrstatus" role="status"></p><p class="klein nurmac">Beim ersten Mal erscheint eine Warnung, weil dein eigener Computer kein gekauftes Zertifikat hat. Auf iPhone und iPad: „Details einblenden“, dann unten „diese Website besuchen“ und „Website öffnen“. Auf anderen Geräten: „Erweitert“, dann weiter zur Seite. Die Verbindung bleibt in deinem WLAN.</p><div class="los"><button id="qrzu" class="haupt">Schließen</button><a id="qrsend" class="knopf" target="_blank" rel="noopener noreferrer" hidden>An Meta Quest senden</a></div></div></section>
 
