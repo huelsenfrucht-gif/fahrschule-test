@@ -39,7 +39,8 @@ main{grid-template-columns:94px minmax(0,1fr)}section{padding:32px clamp(24px,5v
 <div class="steps"></div>
 <div class="layout"><div>
 <small id="count"></small><h1 id="headline" tabindex="-1"></h1><p id="intro"></p>
-<div class="scope" id="scope">30 größte Städte · Ziel ist das ganze Stadtgebiet mit Autobahnen und Anschlussstellen bis 10 km außerhalb. Das Center prüft, welche Kartendateien vorhanden sind.</div>
+<div class="scope" id="scope">16 Bundesländer · Gemeinden und Berliner Ortsteile · Ziel ist das ganze Stadtgebiet mit Autobahnen und Anschlussstellen bis 10 km außerhalb. Das Center prüft, welche Kartendateien vorhanden sind.</div>
+<select id="land" aria-label="Bundesland" style="font:inherit;border:0;border-radius:16px;background:#e3f1ff;padding:12px"></select>
 <input type="search" id="query" placeholder="Stadt suchen …" aria-label="Stadt suchen">
 <div id="work"></div><div id="message" role="status"></div>
 <div class="buttons"><button id="back">← Zurück</button><button class="primary" id="next">Weiter →</button></div>
@@ -48,12 +49,35 @@ main{grid-template-columns:94px minmax(0,1fr)}section{padding:32px clamp(24px,5v
 <details id="help"><summary>Mein Center öffnet sich nicht. Was mache ich?</summary>
 <p>Öffne auf deinem Mac den Ordner <strong>FAHRWERK</strong>. Klicke zweimal auf <strong>Developer Center.command</strong>. Lass das Terminalfenster offen. Gehe dann hier zurück und klicke erneut auf „Meine Auswahl öffnen“.</p>
 <p>Fehlt die Datei? Lass zuerst das aktuelle Developer Center auf deinem Rechner einrichten. Du brauchst ein eigenes GitHub-Konto mit Zugriff auf das Teamprojekt. Am Handy kannst du die Schritte üben. Öffne diese Seite zum Bauen auf deinem Entwicklungsrechner.</p></details>
-</section></main>
+<small>Gemeindeverzeichnis der Statistischen Ämter des Bundes und der Länder, 31.12.2025, bearbeitet · Berliner Grenzen © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>, ODbL</small></section></main>
 <script>
 const $=id=>document.getElementById(id)
-const cities={"berlin": "Berlin", "hamburg": "Hamburg", "muenchen": "München", "koeln": "Köln", "frankfurt": "Frankfurt am Main", "duesseldorf": "Düsseldorf", "leipzig": "Leipzig", "stuttgart": "Stuttgart", "dortmund": "Dortmund", "bremen": "Bremen", "essen": "Essen", "dresden": "Dresden", "nuernberg": "Nürnberg", "hannover": "Hannover", "duisburg": "Duisburg", "bochum": "Bochum", "wuppertal": "Wuppertal", "bielefeld": "Bielefeld", "bonn": "Bonn", "mannheim": "Mannheim", "karlsruhe": "Karlsruhe", "muenster": "Münster", "augsburg": "Augsburg", "wiesbaden": "Wiesbaden", "moenchengladbach": "Mönchengladbach", "gelsenkirchen": "Gelsenkirchen", "aachen": "Aachen", "braunschweig": "Braunschweig", "kiel": "Kiel", "chemnitz": "Chemnitz"}
+
+function regionSetup(states,redraw){
+ const box=$('land')
+ if(box.options.length)return
+ for(const [id,label] of Object.entries(states).sort((a,b)=>a[1].localeCompare(b[1],'de')))box.add(new Option(label,id))
+ box.value='11'
+ box.onchange=()=>{document.querySelector('input[type=search]').value='';redraw()}
+}
+function changeRegion(keys,key,rows){
+ if(keys.includes(key))return keys.filter(k=>k!==key)
+ const r=rows[key]
+ let next=keys.filter(k=>rows[k].land!==r.land||!(r.kind==='Land'||rows[k].kind==='Land'||rows[k].parent===key||r.parent===k))
+ next.push(key)
+ if(r.parent){
+  const siblings=Object.keys(rows).filter(k=>rows[k].parent===r.parent)
+  if(siblings.every(k=>next.includes(k)))return changeRegion(next.filter(k=>!siblings.includes(k)),r.parent,rows)
+ }
+ return next
+}
+function regionalLabel(r){
+ return (r.kind==='Land'?'Ganzes Bundesland · ':r.kind==='Ortsteil'?'Ortsteil · ':r.kind==='Bezirk'?'Bezirk · ':'')+r.name
+}
+
+let cities={},regions={}
 const steps=[
- ['Wählen','Welche Stadt möchtest du bauen?','Tippe auf eine Stadt. Du kannst auch mehrere wählen. Tippe noch einmal, um sie wegzunehmen.','Die schwarzen Zahlen zeigen die Größe nach Einwohnerzahl (Ende 2025). Du kannst hier üben. Niemand reserviert oder baut dabei etwas.'],
+ ['Wählen','Welche Stadt möchtest du bauen?','Tippe auf eine Stadt. Du kannst auch mehrere wählen. Tippe noch einmal, um sie wegzunehmen.','Gemeinden nach Einwohnerzahl, Berliner Bezirke und Ortsteile nach Fläche. Ganz Berlin enthält alle 97 Ortsteile. Du kannst hier üben. Niemand reserviert oder baut dabei etwas.'],
  ['Sortieren','Was kommt zuerst?','Die Stadt mit der 1 kommt zuerst. Mit dem Pfeil schiebst du eine Stadt nach oben.','Dein Rechner baut eine Stadt nach der anderen. Deine Auswahl ist bisher nur hier zu sehen.'],
  ['Öffnen','Öffne dein Center.','Öffne auf deinem Mac im Ordner FAHRWERK die Datei „Developer Center.command“. Lass das Fenster offen. Klicke dann unten auf den blauen Knopf.','Dein Center prüft, welche Städte frei sind. Was dein Team schon übernommen hat, lässt es aus.'],
  ['Starten','Sag deinem Team Bescheid.','Diese Schritte machst du im Center auf deinem Mac. Hier kannst du sie in Ruhe nachlesen.','Du willst nur üben? Dann hör vor dem Reservieren auf. Deine Auswahl ist noch kein Auftrag.']
@@ -76,7 +100,7 @@ function draw(){
   b.classList.toggle('current',i%4===step);b.setAttribute('aria-current',i%4===step?'step':'false')
  })
  $('headline').textContent=title;$('intro').textContent=intro;$('tip').textContent=tip
- $('query').hidden=$('scope').hidden=step!==0
+ $('land').hidden=$('query').hidden=$('scope').hidden=step!==0
  $('count').textContent='Schritt '+(step+1)+' von 4'
  $('plan').textContent=chosen.map(c=>cities[c]).join(' → ')||'Noch keine Stadt'
  $('message').textContent='';$('back').disabled=step===0
@@ -84,11 +108,14 @@ function draw(){
  const work=$('work');work.replaceChildren()
  if(step===0){
   work.className='tiles'
-  for(const [key,name] of Object.entries(cities)){
+  let n=0
+  for(const [key,r] of Object.entries(regions)){
+   if(r.land!==$('land').value)continue
    const i=chosen.indexOf(key),b=document.createElement('button')
-   b.dataset.city=key+' '+name.toLowerCase();b.classList.toggle('picked',i>=0);b.setAttribute('aria-pressed',String(i>=0))
-   b.innerHTML='<span class="tile">'+(i<0?Object.keys(cities).indexOf(key)+1:'✓')+'</span>'+name+'<span class="mark">'+(i<0?'+':i+1)+'</span>'
-   b.onclick=()=>{if(i<0)chosen.push(key);else chosen.splice(i,1);draw();work.children[Object.keys(cities).indexOf(key)].focus({preventScroll:true})}
+   b.dataset.city=cities[key].toLowerCase();b.classList.toggle('picked',i>=0);b.setAttribute('aria-pressed',String(i>=0))
+   b.innerHTML='<span class="tile">'+(++n)+'</span><span></span><span class="mark">'+(i<0?'+':i+1)+'</span>'
+   b.children[1].textContent=cities[key]+' · '+(r.area?r.area+' km²':r.pop.toLocaleString('de-DE')+' Einw.')
+   b.onclick=()=>{chosen=changeRegion(chosen,key,regions);draw()}
    work.append(b)
   }
   filterCities();return
@@ -127,5 +154,11 @@ $('query').oninput=filterCities
 $('back').onclick=()=>move(step-1)
 $('next').onclick=()=>{if(step===3){$('message').textContent='Geschafft! Du kannst die Anleitung jederzeit wiederholen.';return}move(step+1)}
 $('reset').onclick=()=>{chosen=[];$('query').value='';move(0)}
-draw()
+fetch('./gemeinden.json').then(r=>r.json()).then(data=>{
+ for(const [key,[name,land,pop,kind,area,parent]] of Object.entries(data.index)){
+  regions[key]={name,land,pop,kind,area,parent}
+  cities[key]=regionalLabel(regions[key])
+ }
+ regionSetup(data.states,draw);draw()
+}).catch(()=>{$('message').textContent='Gebietsliste konnte nicht geladen werden. Bitte neu laden.'})
 </script></html>
