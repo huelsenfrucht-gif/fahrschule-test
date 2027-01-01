@@ -24,6 +24,12 @@ details{margin-top:35px;border-top:1px solid #eceef1;padding-top:18px;font-size:
 @media(max-width:900px){main{grid-template-columns:1fr;padding:7px}nav{display:none}.layout{grid-template-columns:1fr;gap:25px}.steps{gap:6px}.steps button{padding:10px;font-size:14px;justify-content:center}.steps .num{display:none}aside{margin-bottom:14px}}
 @media(max-width:550px){body{padding:7px}main{border-radius:26px}section{border-radius:21px;padding:20px 13px}header b{font-size:16px}header a{padding:8px 11px;font-size:12px}.steps button{font-size:12px;padding:11px 1px;border-radius:11px}.steps{margin:21px 0}.tiles button{padding:8px 5px;gap:5px;font-size:13px}.tile{width:26px;height:30px;font-size:12px}.tiles{gap:6px}aside{padding:21px}button,a{font-size:14px;padding:11px 14px}}
 [hidden]{display:none!important}
+body{padding:0;background:#fff}main{border-radius:0;box-shadow:none;padding:0;max-width:none;min-height:100vh;background:#fff}nav{background:#202021;position:sticky;top:0;height:100vh}section{border-radius:0;min-width:0}
+
+main{grid-template-columns:94px minmax(0,1fr)}section{padding:32px clamp(24px,5vw,110px);width:100%;margin:0 auto;max-width:1550px}aside{position:sticky;top:24px}#plan{font-size:23px;max-height:28vh;overflow:auto}#query{font:inherit;border:0;background:#f4f6f9;padding:12px 18px;border-radius:20px;width:100%;margin-top:18px}.tiles{margin:12px 0;max-height:clamp(280px,41vh,550px);overflow:auto;align-content:start;padding:3px;scrollbar-width:thin}.tiles button{text-align:left;font-size:15px}.scope{font-size:14px;color:#565f70;margin-top:8px;line-height:1.55}.buttons{margin-top:14px}
+@media(min-width:1350px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){main{grid-template-columns:1fr}section{padding:24px}aside{position:relative;top:0}}
+@media(max-width:550px){section{padding:17px 14px}.tiles button{font-size:13px;overflow-wrap:anywhere;line-height:1.2;min-height:48px}.tiles .tile{font-size:11px;width:23px;height:26px}.tiles{max-height:33vh;grid-template-columns:repeat(2,minmax(0,1fr))}.mark{font-size:15px}.scope{font-size:13px}}
 </style>
 <main>
 <nav aria-label="Schritte"><svg viewBox="0 0 24 24" fill="#222"><path d="M8 3l12 6v5L8 8zm-3 6 12 6v5L5 14zm0 7 8 4v3l-8-4z"/></svg></nav>
@@ -32,6 +38,8 @@ details{margin-top:35px;border-top:1px solid #eceef1;padding-top:18px;font-size:
 <div class="steps"></div>
 <div class="layout"><div>
 <small id="count"></small><h1 id="headline" tabindex="-1"></h1><p id="intro"></p>
+<div class="scope" id="scope">30 größte Städte · Ziel ist das ganze Stadtgebiet mit Autobahnen und Anschlussstellen bis 10 km außerhalb. Das Center prüft, welche Kartendateien vorhanden sind.</div>
+<input type="search" id="query" placeholder="Stadt suchen …" aria-label="Stadt suchen">
 <div id="work"></div><div id="message" role="status"></div>
 <div class="buttons"><button id="back">← Zurück</button><button class="primary" id="next">Weiter →</button></div>
 </div><aside><small>Dein Stadtplan</small><h2 id="plan"></h2><p id="tip"></p><button id="reset">Neu anfangen</button></aside></div>
@@ -41,9 +49,9 @@ details{margin-top:35px;border-top:1px solid #eceef1;padding-top:18px;font-size:
 </section></main>
 <script>
 const $=id=>document.getElementById(id)
-const cities={berlin:'Berlin',dresden:'Dresden',frankfurt:'Frankfurt',hamburg:'Hamburg',hannover:'Hannover',koeln:'Köln',muenchen:'München',stuttgart:'Stuttgart'}
+const cities={"berlin": "Berlin", "hamburg": "Hamburg", "muenchen": "München", "koeln": "Köln", "frankfurt": "Frankfurt am Main", "duesseldorf": "Düsseldorf", "leipzig": "Leipzig", "stuttgart": "Stuttgart", "dortmund": "Dortmund", "bremen": "Bremen", "essen": "Essen", "dresden": "Dresden", "nuernberg": "Nürnberg", "hannover": "Hannover", "duisburg": "Duisburg", "bochum": "Bochum", "wuppertal": "Wuppertal", "bielefeld": "Bielefeld", "bonn": "Bonn", "mannheim": "Mannheim", "karlsruhe": "Karlsruhe", "muenster": "Münster", "augsburg": "Augsburg", "wiesbaden": "Wiesbaden", "moenchengladbach": "Mönchengladbach", "gelsenkirchen": "Gelsenkirchen", "aachen": "Aachen", "braunschweig": "Braunschweig", "kiel": "Kiel", "chemnitz": "Chemnitz"}
 const steps=[
- ['Wählen','Welche Stadt möchtest du bauen?','Tippe auf eine Stadt. Du kannst auch mehrere wählen. Tippe noch einmal, um sie wegzunehmen.','Hier kannst du alles ausprobieren. Es wird noch nichts gebaut oder reserviert.'],
+ ['Wählen','Welche Stadt möchtest du bauen?','Tippe auf eine Stadt. Du kannst auch mehrere wählen. Tippe noch einmal, um sie wegzunehmen.','Die schwarzen Zahlen zeigen die Größe nach Einwohnerzahl (Ende 2025). Du kannst hier üben. Niemand reserviert oder baut dabei etwas.'],
  ['Sortieren','Was kommt zuerst?','Die Stadt mit der 1 kommt zuerst. Mit dem Pfeil schiebst du eine Stadt nach oben.','Dein Rechner baut eine Stadt nach der anderen. Deine Auswahl ist bisher nur hier zu sehen.'],
  ['Öffnen','Öffne dein Center.','Öffne auf deinem Mac im Ordner FAHRWERK die Datei „Developer Center.command“. Lass das Fenster offen. Klicke dann unten auf den blauen Knopf.','Dein Center prüft, welche Städte frei sind. Was dein Team schon übernommen hat, lässt es aus.'],
  ['Starten','Sag deinem Team Bescheid.','Diese Schritte machst du im Center auf deinem Mac. Hier kannst du sie in Ruhe nachlesen.','Du willst nur üben? Dann hör vor dem Reservieren auf. Deine Auswahl ist noch kein Auftrag.']
@@ -66,6 +74,7 @@ function draw(){
   b.classList.toggle('current',i%4===step);b.setAttribute('aria-current',i%4===step?'step':'false')
  })
  $('headline').textContent=title;$('intro').textContent=intro;$('tip').textContent=tip
+ $('query').hidden=$('scope').hidden=step!==0
  $('count').textContent='Schritt '+(step+1)+' von 4'
  $('plan').textContent=chosen.map(c=>cities[c]).join(' → ')||'Noch keine Stadt'
  $('message').textContent='';$('back').disabled=step===0
@@ -75,12 +84,12 @@ function draw(){
   work.className='tiles'
   for(const [key,name] of Object.entries(cities)){
    const i=chosen.indexOf(key),b=document.createElement('button')
-   b.classList.toggle('picked',i>=0);b.setAttribute('aria-pressed',String(i>=0))
-   b.innerHTML='<span class="tile">'+(i<0?name[0]:i+1)+'</span>'+name+'<span class="mark">'+(i<0?'+':'✓')+'</span>'
+   b.dataset.city=key+' '+name.toLowerCase();b.classList.toggle('picked',i>=0);b.setAttribute('aria-pressed',String(i>=0))
+   b.innerHTML='<span class="tile">'+(i<0?Object.keys(cities).indexOf(key)+1:'✓')+'</span>'+name+'<span class="mark">'+(i<0?'+':i+1)+'</span>'
    b.onclick=()=>{if(i<0)chosen.push(key);else chosen.splice(i,1);draw();work.children[Object.keys(cities).indexOf(key)].focus({preventScroll:true})}
    work.append(b)
   }
-  return
+  filterCities();return
  }
  work.className=''
  function card(n,text){
@@ -93,7 +102,7 @@ function draw(){
  })
  if(step===2||step===3){
   if(step===3){
-   card(1,'Schau unter <b>Team</b>, wer schon an einer Stadt arbeitet.')
+   card(1,'Schau unter <b>Team</b>, wer schon an einer Stadt arbeitet. Für die ganze Stadt brauchst du die Kartendatei, die dein Center anzeigt.')
    card(2,'Klicke auf <b>Im Team reservieren</b>. Jetzt weiß dein Team, welche Städte du übernimmst.')
    card(3,'Erst mit <b>Produktion starten</b> beginnt Blender. Mit <b>Pausieren</b> hältst du nach dem aktuellen Haus an.')
    work.insertAdjacentHTML('beforeend','<div class="badges"><span><i class="dot"></i>Noch nicht fertig</span><span><i class="dot" style="background:#efba34"></i>Wird gebaut</span><span><i class="dot" style="background:#38b786"></i>Fertig</span></div>')
@@ -106,8 +115,15 @@ function draw(){
   const note=document.createElement('p');note.textContent='Öffnet ein neues Fenster. Kein automatischer Start.';work.append(note)
  }
 }
+function filterCities(){
+ const query=$('query').value.toLowerCase().trim()
+ const buttons=document.querySelectorAll('#work [data-city]')
+ for(const b of buttons)b.hidden=!b.dataset.city.includes(query)
+ $('message').textContent=Array.from(buttons).every(b=>b.hidden)?'Keine Stadt gefunden. Entferne den Suchtext.':''
+}
+$('query').oninput=filterCities
 $('back').onclick=()=>move(step-1)
 $('next').onclick=()=>{if(step===3){$('message').textContent='Geschafft! Du kannst die Anleitung jederzeit wiederholen.';return}move(step+1)}
-$('reset').onclick=()=>{chosen=[];move(0)}
+$('reset').onclick=()=>{chosen=[];$('query').value='';move(0)}
 draw()
 </script></html>
