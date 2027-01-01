@@ -30,11 +30,12 @@ main{grid-template-columns:94px minmax(0,1fr)}section{padding:32px clamp(24px,5v
 @media(min-width:1350px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){main{grid-template-columns:1fr}section{padding:24px}aside{position:relative;top:0}}
 @media(max-width:550px){section{padding:17px 14px}.tiles button{font-size:13px;overflow-wrap:anywhere;line-height:1.2;min-height:48px}.tiles .tile{font-size:11px;width:23px;height:26px}.tiles{max-height:33vh;grid-template-columns:repeat(2,minmax(0,1fr))}.mark{font-size:15px}.scope{font-size:13px}}
+@media(max-width:550px){header{gap:5px;flex-wrap:wrap}header a{padding:9px;font-size:12px}header b{width:100%}header a:first-of-type{margin-left:0!important}}
 </style>
 <main>
 <nav aria-label="Schritte"><svg viewBox="0 0 24 24" fill="#222"><path d="M8 3l12 6v5L8 8zm-3 6 12 6v5L5 14zm0 7 8 4v3l-8-4z"/></svg></nav>
 <section>
-<header><b>FAHRWERK</b><a href="http://127.0.0.1:5195/" target="_blank" rel="noopener">Mein Center öffnen ↗</a></header>
+<header><b>FAHRWERK</b><a style="margin-left:auto;background:#202021;color:white" href="http://127.0.0.1:5195/#ergebnisse" target="_blank" rel="noopener">Ergebnisse ↗</a><a href="http://127.0.0.1:5195/" target="_blank" rel="noopener">Mein Center öffnen ↗</a></header>
 <div class="steps"></div>
 <div class="layout"><div>
 <small id="count"></small><h1 id="headline" tabindex="-1"></h1><p id="intro"></p>
@@ -43,6 +44,7 @@ main{grid-template-columns:94px minmax(0,1fr)}section{padding:32px clamp(24px,5v
 <div id="work"></div><div id="message" role="status"></div>
 <div class="buttons"><button id="back">← Zurück</button><button class="primary" id="next">Weiter →</button></div>
 </div><aside><small>Dein Stadtplan</small><h2 id="plan"></h2><p id="tip"></p><button id="reset">Neu anfangen</button></aside></div>
+<details><summary>Wo sehe ich meine Häuser?</summary><p>Starte das Developer Center auf deinem Mac und klicke oben auf „Ergebnisse“. Wähle eine Stadt. Grüne Häuser wurden auf diesem Mac gebaut. Klicke ein Haus an und ziehe mit der Maus, um es zu drehen. Die Karte und die 3D-Modelle bleiben auf deinem Rechner.</p></details>
 <details id="help"><summary>Mein Center öffnet sich nicht. Was mache ich?</summary>
 <p>Öffne auf deinem Mac den Ordner <strong>FAHRWERK</strong>. Klicke zweimal auf <strong>Developer Center.command</strong>. Lass das Terminalfenster offen. Gehe dann hier zurück und klicke erneut auf „Meine Auswahl öffnen“.</p>
 <p>Fehlt die Datei? Lass zuerst das aktuelle Developer Center auf deinem Rechner einrichten. Du brauchst ein eigenes GitHub-Konto mit Zugriff auf das Teamprojekt. Am Handy kannst du die Schritte üben. Öffne diese Seite zum Bauen auf deinem Entwicklungsrechner.</p></details>
