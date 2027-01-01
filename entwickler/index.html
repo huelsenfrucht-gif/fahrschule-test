@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>FAHRWERK · Gemeinsam Städte bauen</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:6vh 3vw;background:repeating-linear-gradient(165deg,transparent 0 180px,#c7e0f6 181px,transparent 182px 490px),#e5f2fd;color:#1c1c20;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.02em}
+main{max-width:1070px;margin:auto;background:#202021;border-radius:38px;display:grid;grid-template-columns:94px 1fr;padding:10px 10px 10px 0;box-shadow:0 28px 60px #25355330}
+nav,header,.steps,.row,.buttons,.tiles,.card,.badges{display:flex;align-items:center;gap:12px}
+nav{flex-direction:column;padding:17px 0;gap:26px}nav svg{background:#fcf4da;border-radius:15px;width:50px;height:50px;padding:12px;margin-bottom:44px}
+button,a{font:inherit;font-weight:600;letter-spacing:inherit;cursor:pointer;border:none;background:#f2f5f8;border-radius:30px;text-decoration:none;color:inherit;padding:12px 19px;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover,a:hover{filter:brightness(.94)}button:disabled{opacity:.5;cursor:default}
+nav button{background:transparent;color:#aaa;border:1px solid #555;width:40px;height:40px;padding:0}nav .current{color:#19191b;background:#d6eaff}
+section{padding:30px 4.5% 38px;background:white;border-radius:30px;min-width:0}header,.row,.buttons{justify-content:space-between}header b{font-size:20px;letter-spacing:-.045em}header a,header button{font-size:14px;padding:10px 16px}
+.steps{margin:26px 0 32px;gap:14px}.steps button{padding:18px 14px;flex:1;background:#e3f1ff;justify-content:start;border-radius:17px;border:2px solid transparent;gap:11px}.steps button:nth-child(2){background:#e8e0f4}.steps button:nth-child(3){background:#d9efdf}.steps button:last-child{background:#faf1d6}.steps .current{border-color:#202021}
+.num,.tile{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:white;flex:none}
+h1,h2,p{margin:0}h1,h2{line-height:1.13;letter-spacing:-.045em}h1{font-size:clamp(28px,3vw,39px);margin:7px 0 12px}h2{font-size:25px}p{color:#545861;max-width:530px}small{color:#656b75;font-size:14px}
+.layout{display:grid;grid-template-columns:1.65fr 1fr;gap:32px;align-items:start}.tiles{display:grid;grid-template-columns:1fr 1fr;margin:24px 0;gap:8px}.tiles button{background:white;border:1px solid #eaebee;justify-content:start;padding:10px;border-radius:15px}.tiles .picked{background:#e5f2ff;border-color:#94c5ff}.tile{background:#222224;color:white;font-size:14px}.mark{margin-left:auto;font-size:19px;color:#686e76}.picked .mark{color:#165988}
+aside{background:#232325;color:white;padding:28px 24px;border-radius:23px;box-shadow:0 18px 0 -9px #e0e0e5,0 33px 0 -18px #f1f1f3;position:relative;overflow:hidden;isolation:isolate}aside:before,aside:after{content:'';position:absolute;bottom:-100px;right:-110px;width:220px;height:200px;border:1px solid #87889e;transform:rotate(-25deg);border-radius:8px;z-index:-1}aside:after{transform:rotate(-42deg)}
+aside p{color:#d8d9df;margin:15px 0 23px;font-size:15px}aside small{color:#c7c9d1}aside h2{margin-top:8px}aside button,aside a{background:#cde7ff;color:#18181b;font-size:15px}.buttons{margin-top:24px}.primary{background:#202021;color:white}
+.card{margin-top:14px;background:#f6f8fb;border-radius:16px;padding:15px}.card div{flex:1}.card button{background:white;padding:6px 12px}.card .num{background:#222;color:white}
+.badges{margin-top:24px;flex-wrap:wrap;font-size:14px}.dot{display:inline-block;width:11px;height:11px;background:#ee6161;border-radius:50%;margin-right:5px}
+details{margin-top:35px;border-top:1px solid #eceef1;padding-top:18px;font-size:15px}summary{cursor:pointer;font-weight:600}details p{margin-top:12px;max-width:100%}strong{color:#202021}#message{font-size:14px;margin-top:8px;color:#774115}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:7px}nav{display:none}.layout{grid-template-columns:1fr;gap:25px}.steps{gap:6px}.steps button{padding:10px;font-size:14px;justify-content:center}.steps .num{display:none}aside{margin-bottom:14px}}
+@media(max-width:550px){body{padding:7px}main{border-radius:26px}section{border-radius:21px;padding:20px 13px}header b{font-size:16px}header a{padding:8px 11px;font-size:12px}.steps button{font-size:12px;padding:11px 1px;border-radius:11px}.steps{margin:21px 0}.tiles button{padding:8px 5px;gap:5px;font-size:13px}.tile{width:26px;height:30px;font-size:12px}.tiles{gap:6px}aside{padding:21px}button,a{font-size:14px;padding:11px 14px}}
+[hidden]{display:none!important}
+</style>
+<main>
+<nav aria-label="Schritte"><svg viewBox="0 0 24 24" fill="#222"><path d="M8 3l12 6v5L8 8zm-3 6 12 6v5L5 14zm0 7 8 4v3l-8-4z"/></svg></nav>
+<section>
+<header><b>FAHRWERK</b><a href="http://127.0.0.1:5195/" target="_blank" rel="noopener">Mein Center öffnen ↗</a></header>
+<div class="steps"></div>
+<div class="layout"><div>
+<small id="count"></small><h1 id="headline" tabindex="-1"></h1><p id="intro"></p>
+<div id="work"></div><div id="message" role="status"></div>
+<div class="buttons"><button id="back">← Zurück</button><button class="primary" id="next">Weiter →</button></div>
+</div><aside><small>Dein Stadtplan</small><h2 id="plan"></h2><p id="tip"></p><button id="reset">Neu anfangen</button></aside></div>
+<details id="help"><summary>Mein Center öffnet sich nicht. Was mache ich?</summary>
+<p>Öffne auf deinem Mac den Ordner <strong>FAHRWERK</strong>. Klicke zweimal auf <strong>Developer Center.command</strong>. Lass das Terminalfenster offen. Gehe dann hier zurück und klicke erneut auf „Meine Auswahl öffnen“.</p>
+<p>Fehlt die Datei? Lass zuerst das aktuelle Developer Center auf deinem Rechner einrichten. Du brauchst ein eigenes GitHub-Konto mit Zugriff auf das Teamprojekt. Am Handy kannst du die Schritte üben. Öffne diese Seite zum Bauen auf deinem Entwicklungsrechner.</p></details>
+</section></main>
+<script>
+const $=id=>document.getElementById(id)
+const cities={berlin:'Berlin',dresden:'Dresden',frankfurt:'Frankfurt',hamburg:'Hamburg',hannover:'Hannover',koeln:'Köln',muenchen:'München',stuttgart:'Stuttgart'}
+const steps=[
+ ['Wählen','Welche Stadt möchtest du bauen?','Tippe auf eine Stadt. Du kannst auch mehrere wählen. Tippe noch einmal, um sie wegzunehmen.','Hier kannst du alles ausprobieren. Es wird noch nichts gebaut oder reserviert.'],
+ ['Sortieren','Was kommt zuerst?','Die Stadt mit der 1 kommt zuerst. Mit dem Pfeil schiebst du eine Stadt nach oben.','Dein Rechner baut eine Stadt nach der anderen. Deine Auswahl ist bisher nur hier zu sehen.'],
+ ['Öffnen','Öffne dein Center.','Öffne auf deinem Mac im Ordner FAHRWERK die Datei „Developer Center.command“. Lass das Fenster offen. Klicke dann unten auf den blauen Knopf.','Dein Center prüft, welche Städte frei sind. Was dein Team schon übernommen hat, lässt es aus.'],
+ ['Starten','Sag deinem Team Bescheid.','Diese Schritte machst du im Center auf deinem Mac. Hier kannst du sie in Ruhe nachlesen.','Du willst nur üben? Dann hör vor dem Reservieren auf. Deine Auswahl ist noch kein Auftrag.']
+]
+let step=0,chosen=[]
+function move(i){
+ if(i>0&&!chosen.length){$('message').textContent='Wähle zuerst eine Stadt aus.';return}
+ step=i;draw();$('headline').focus({preventScroll:true});window.scrollTo(0,0)
+}
+steps.forEach(([label],i)=>{
+ for(const box of document.querySelectorAll('nav,.steps')){
+  const b=document.createElement('button')
+  b.innerHTML=box.tagName==='NAV'?i+1:'<span class="num">'+(i+1)+'</span>'+label
+  b.setAttribute('aria-label',(i+1)+' · '+label);b.onclick=()=>move(i);box.append(b)
+ }
+})
+function draw(){
+ const [,title,intro,tip]=steps[step]
+ document.querySelectorAll('nav button,.steps button').forEach((b,i)=>{
+  b.classList.toggle('current',i%4===step);b.setAttribute('aria-current',i%4===step?'step':'false')
+ })
+ $('headline').textContent=title;$('intro').textContent=intro;$('tip').textContent=tip
+ $('count').textContent='Schritt '+(step+1)+' von 4'
+ $('plan').textContent=chosen.map(c=>cities[c]).join(' → ')||'Noch keine Stadt'
+ $('message').textContent='';$('back').disabled=step===0
+ $('next').textContent=['Weiter →','Weiter →','So geht es weiter →','Fertig ✓'][step]
+ const work=$('work');work.replaceChildren()
+ if(step===0){
+  work.className='tiles'
+  for(const [key,name] of Object.entries(cities)){
+   const i=chosen.indexOf(key),b=document.createElement('button')
+   b.classList.toggle('picked',i>=0);b.setAttribute('aria-pressed',String(i>=0))
+   b.innerHTML='<span class="tile">'+(i<0?name[0]:i+1)+'</span>'+name+'<span class="mark">'+(i<0?'+':'✓')+'</span>'
+   b.onclick=()=>{if(i<0)chosen.push(key);else chosen.splice(i,1);draw();work.children[Object.keys(cities).indexOf(key)].focus({preventScroll:true})}
+   work.append(b)
+  }
+  return
+ }
+ work.className=''
+ function card(n,text){
+  const el=document.createElement('div');el.className='card'
+  el.innerHTML='<span class="num">'+n+'</span><div>'+text+'</div>';work.append(el);return el
+ }
+ if(step===1)chosen.forEach((c,i)=>{
+  const el=card(i+1,cities[c])
+  if(i){const b=document.createElement('button');b.textContent='↑ Nach oben';b.onclick=()=>{chosen.splice(i,1);chosen.splice(i-1,0,c);draw()};el.append(b)}
+ })
+ if(step===2||step===3){
+  if(step===3){
+   card(1,'Schau unter <b>Team</b>, wer schon an einer Stadt arbeitet.')
+   card(2,'Klicke auf <b>Im Team reservieren</b>. Jetzt weiß dein Team, welche Städte du übernimmst.')
+   card(3,'Erst mit <b>Produktion starten</b> beginnt Blender. Mit <b>Pausieren</b> hältst du nach dem aktuellen Haus an.')
+   work.insertAdjacentHTML('beforeend','<div class="badges"><span><i class="dot"></i>Noch nicht fertig</span><span><i class="dot" style="background:#efba34"></i>Wird gebaut</span><span><i class="dot" style="background:#38b786"></i>Fertig</span></div>')
+  }
+  const link=document.createElement('a')
+  link.href='http://127.0.0.1:5195/#auswahl='+chosen.join(',')
+  link.target='_blank';link.rel='noopener';link.textContent='Meine Auswahl öffnen ↗'
+  link.style.cssText='background:#cde7ff;margin:20px 0 8px'
+  work.append(link)
+  const note=document.createElement('p');note.textContent='Öffnet ein neues Fenster. Kein automatischer Start.';work.append(note)
+ }
+}
+$('back').onclick=()=>move(step-1)
+$('next').onclick=()=>{if(step===3){$('message').textContent='Geschafft! Du kannst die Anleitung jederzeit wiederholen.';return}move(step+1)}
+$('reset').onclick=()=>{chosen=[];move(0)}
+draw()
+</script></html>
