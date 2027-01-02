@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAHRWERK · Developer Center</title>
+<meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#19191c;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,a{font:inherit;color:inherit}button,a{cursor:pointer;font-weight:600;text-decoration:none}button,select,input,.link{background:#f3f5f8;border:0;border-radius:22px;padding:11px 16px}button:hover,.link:hover{filter:brightness(.94)}button:disabled{opacity:.45;cursor:default}nav{background:#202022;position:fixed;inset:0 auto 0 0;width:84px;display:flex;align-items:center;gap:22px;flex-direction:column;padding:23px 0;color:#fff}nav b,nav a{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:23px}nav b{background:#fff5d5;color:#19191c;margin-bottom:50px}nav a:hover,nav a:first-of-type{background:#39393c}main{margin-left:84px;padding:30px 4vw 50px;max-width:1700px}header,.row,.item,.entry{display:flex;align-items:center;gap:10px}header,.row{flex-wrap:wrap}header{justify-content:space-between;margin-bottom:32px}h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.05em}h2{font-size:21px;letter-spacing:-.04em}small,.hint,footer{color:#606568;font-size:13px}section{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 32px}article,aside,details{padding:22px;border-radius:22px}article{background:#e2f1ff;min-width:0}article:nth-child(2){background:#eee5fa}article:nth-child(3){background:#dcf4e3}article:nth-child(4){background:#fbf1d2}article strong{display:block;font-size:clamp(21px,2.1vw,32px);letter-spacing:-.04em;margin-bottom:8px}.layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(295px,1fr);gap:30px}aside{background:#202022;color:white;align-self:start;position:sticky;top:15px}aside p,aside small{color:#cccdd2}aside p{font-size:14px;margin:15px 0}aside button,aside a{background:#3a3b3f;color:white;font-size:14px}aside .primary{background:#c9e6ff;color:#15161a;display:block;text-align:center;border-radius:25px;padding:13px;margin:14px 0}aside .primary[aria-disabled=true]{opacity:.5;pointer-events:none}#plan{max-height:42vh;overflow:auto}#plan:empty:after{display:block;content:'Noch keine Gebiete ausgewählt';padding:22px 0;color:#ccc}.entry{padding:11px 0;border-bottom:1px solid #494950}.entry span,.item span{flex:1;overflow-wrap:anywhere}.entry button{padding:5px 10px}.filters{margin:15px 0}input{flex:1;min-width:100px;max-width:100%}select{max-width:100%}#list{max-height:65vh;overflow:auto}.item{width:100%;text-align:left;background:white;border-radius:12px;padding:12px 8px;border-bottom:1px solid #eee}.item[aria-pressed=true]{background:#e1f4ec}.item i{display:grid;place-items:center;width:34px;height:34px;background:#232426;color:#fff;border-radius:11px;font-style:normal}.item small{display:block;font-weight:400}.item em{font-size:13px;font-weight:500;font-style:normal}.item:hover{background:#f1f6fc}details{background:#f4f7fa;margin-top:24px}summary{font-size:18px;font-weight:650;cursor:pointer}details p,footer{margin-top:14px}#notice{color:#ffe7a4;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:9px;text-align:right;border-bottom:1px solid #ddd}td:first-child,th:first-child{text-align:left}footer a,details a{text-decoration:underline}#url{width:100%;color:#19191c}#report{margin:16px 0;max-height:350px;overflow:auto}
+@media(max-width:850px){nav{display:none}main{margin:0;padding:20px}section{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}aside{position:static}article{padding:15px}.item em{font-size:12px}.item{font-size:14px}header{margin-bottom:20px}#list{max-height:53vh}details{padding:15px}}
+</style></head>
+<body><nav aria-label="Navigation"><b>F</b><a href="#gebiete" title="Gebiete">▦</a><a href="#reihe" title="Warteliste">☷</a><a href="./" title="Tutorial">?</a></nav>
+<main><header><div><small>FAHRWERK · ONLINE</small><h1>Developer Center</h1></div><div class="row"><a class="link" href="./">Tutorial</a><a class="link" href="#reihe">Warteliste <span id="num">0</span> ↓</a></div></header>
+<h2>Deutschland</h2>
+<section><article><strong>16</strong>Bundesländer</article><article><strong>10.953</strong>Gebietseinträge</article><article><strong>97 / 97</strong>Berliner Ortsteile geprüft</article><article><strong>10 km</strong>Autobahnen im Umland</article></section>
+<div class="layout"><div id="gebiete"><h2>Gebiete auswählen</h2>
+<div class="row filters"><select id="land" aria-label="Bundesland"></select><input id="find" placeholder="Ort suchen" type="search" aria-label="Ort suchen"></div>
+<p class="hint" id="sort">Gebiete werden geladen …</p><div id="list"></div></div>
+<aside id="reihe"><h2>Deine Warteliste</h2><p>Die Reihenfolge bestimmst du. Ganze Länder ersetzen bereits gewählte Orte darin.</p><div id="plan"></div>
+<a id="go" class="primary" aria-disabled="true" target="_blank" rel="noopener">An lokalen Generator übergeben ↗</a>
+<div class="row"><button id="share" disabled>Planlink kopieren</button><button id="clear" disabled>Leeren</button></div>
+<p id="notice" role="status"></p><input id="url" aria-label="Planlink" readonly hidden>
+<small>Der Plan bleibt in diesem Browser. Wer den Link hat, kann eine Kopie öffnen. Reservieren und Bauen erfolgen nach Bestätigung auf deinem Rechner.</small></aside></div>
+<details><summary>Berlin · Straßen und Gebäude je Ortsteil</summary><p id="stats"></p><p>Die Zahlen stammen aus einer Prüfung der Kartendaten vor der Filterung. Sie zeigen keine fertigen Modelle. Ein Straßenweg kann mehrere Ortsteile berühren.</p><div id="report"></div><button id="csv">Tabelle herunterladen</button></details>
+<details><summary>Wie starte ich die Produktion?</summary><p>Öffne im FAHRWERK-Projekt „Developer Center.command“. Lass das Fenster offen. Übergib deine Auswahl über den blauen Knopf, prüfe die Verfügbarkeit und reserviere sie im Team. „Produktion starten“ beginnt den lokalen Bau.</p><p>Für die 3D-Ansicht und einzelne Häuser öffne die <a href="http://127.0.0.1:5195/#ergebnisse" target="_blank" rel="noopener">Ergebnisse auf deinem Rechner</a>. Wähle „Grundrisse“, klicke auf ein Gebäude und bestätige den Einzelauftrag.</p></details>
+<footer>Gemeindeverzeichnis der Statistischen Ämter des Bundes und der Länder, 31.12.2025, bearbeitet · Berliner Daten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>, ODbL · <a href="https://download.geofabrik.de/europe/germany/brandenburg.html">Geofabrik</a></footer>
+</main><script>
+const $=id=>document.getElementById(id)
+const storage='fahrwerk-plan-v1'
+const census={"gebiet": "berlin", "typ": "Quellinventur vor Filterung", "autobahnen": 1648, "rampen": 1182, "teile": [{"key": "teileajcaj", "name": "Köpenick", "strassen": 4750, "gebaeude": 10373}, {"key": "teilebaeed", "name": "Müggelheim", "strassen": 1803, "gebaeude": 4312}, {"key": "teileajcbb", "name": "Rahnsdorf", "strassen": 1923, "gebaeude": 6204}, {"key": "teilbfbjfa", "name": "Schmöckwitz", "strassen": 1427, "gebaeude": 2715}, {"key": "teileajcba", "name": "Friedrichshagen", "strassen": 1893, "gebaeude": 3429}, {"key": "teilbfbjdh", "name": "Grünau", "strassen": 814, "gebaeude": 1706}, {"key": "teilebdecb", "name": "Oberschöneweide", "strassen": 1742, "gebaeude": 1710}, {"key": "teilbgcjbd", "name": "Altglienicke", "strassen": 1593, "gebaeude": 7657}, {"key": "teilffhfi", "name": "Johannisthal", "strassen": 1425, "gebaeude": 3007}, {"key": "teilebaeee", "name": "Bohnsdorf", "strassen": 995, "gebaeude": 5293}, {"key": "teilffhfg", "name": "Adlershof", "strassen": 1588, "gebaeude": 3456}, {"key": "teilffhga", "name": "Baumschulenweg", "strassen": 872, "gebaeude": 3689}, {"key": "teilffhfj", "name": "Niederschöneweide", "strassen": 823, "gebaeude": 1191}, {"key": "teilffhgb", "name": "Plänterwald", "strassen": 550, "gebaeude": 714}, {"key": "teilffhgc", "name": "Alt-Treptow", "strassen": 822, "gebaeude": 553}, {"key": "teileaidag", "name": "Buch", "strassen": 1789, "gebaeude": 2056}, {"key": "teileaidaf", "name": "Blankenfelde", "strassen": 457, "gebaeude": 3387}, {"key": "teileaefhg", "name": "Französisch Buchholz", "strassen": 1728, "gebaeude": 9976}, {"key": "teileahhbd", "name": "Prenzlauer Berg", "strassen": 4784, "gebaeude": 7302}, {"key": "teileaidai", "name": "Weißensee", "strassen": 3092, "gebaeude": 5602}, {"key": "teileaegge", "name": "Karow", "strassen": 1215, "gebaeude": 6379}, {"key": "teileahgfc", "name": "Niederschönhausen", "strassen": 1614, "gebaeude": 5157}, {"key": "teileaidah", "name": "Blankenburg", "strassen": 899, "gebaeude": 6494}, {"key": "teileaefhh", "name": "Stadtrandsiedlung Malchow", "strassen": 396, "gebaeude": 2591}, {"key": "teileahhbc", "name": "Pankow", "strassen": 2159, "gebaeude": 3175}, {"key": "teileahgfb", "name": "Rosenthal", "strassen": 929, "gebaeude": 7290}, {"key": "teileajcac", "name": "Heinersdorf", "strassen": 864, "gebaeude": 6286}, {"key": "teileahgfa", "name": "Wilhelmsruh", "strassen": 469, "gebaeude": 995}, {"key": "teileajcbi", "name": "Wannsee", "strassen": 909, "gebaeude": 3745}, {"key": "teilffhdh", "name": "Lichterfelde", "strassen": 4866, "gebaeude": 18637}, {"key": "teileajcbj", "name": "Nikolassee", "strassen": 947, "gebaeude": 3087}, {"key": "teilbgehhi", "name": "Zehlendorf", "strassen": 3329, "gebaeude": 12983}, {"key": "teilffhdi", "name": "Dahlem", "strassen": 1768, "gebaeude": 4172}, {"key": "teilffhdg", "name": "Lankwitz", "strassen": 3976, "gebaeude": 7165}, {"key": "teilffhdf", "name": "Steglitz", "strassen": 3699, "gebaeude": 5601}, {"key": "teilbcaiaegh", "name": "Schlachtensee", "strassen": 597, "gebaeude": 2532}, {"key": "teileaidbb", "name": "Hakenfelde", "strassen": 1429, "gebaeude": 5441}, {"key": "teileajcbg", "name": "Kladow", "strassen": 1676, "gebaeude": 8896}, {"key": "teilebaeef", "name": "Staaken", "strassen": 2491, "gebaeude": 9018}, {"key": "teilbgehii", "name": "Wilhelmstadt", "strassen": 1932, "gebaeude": 7927}, {"key": "teileajcbh", "name": "Gatow", "strassen": 344, "gebaeude": 1705}, {"key": "teileaidba", "name": "Spandau", "strassen": 2301, "gebaeude": 5236}, {"key": "teileajcbc", "name": "Falkenhagener Feld", "strassen": 970, "gebaeude": 4431}, {"key": "teilebaeeg", "name": "Siemensstadt", "strassen": 1174, "gebaeude": 1225}, {"key": "teileahhbe", "name": "Haselhorst", "strassen": 1019, "gebaeude": 2217}, {"key": "teilffheh", "name": "Tegel", "strassen": 3343, "gebaeude": 9037}, {"key": "teilffhei", "name": "Heiligensee", "strassen": 2304, "gebaeude": 8499}, {"key": "teilbgdci", "name": "Reinickendorf", "strassen": 3935, "gebaeude": 8052}, {"key": "teilbgdda", "name": "Frohnau", "strassen": 2661, "gebaeude": 7304}, {"key": "teilffheg", "name": "Hermsdorf", "strassen": 1288, "gebaeude": 7346}, {"key": "teilffhed", "name": "Wittenau", "strassen": 1625, "gebaeude": 4969}, {"key": "teileajcde", "name": "Lübars", "strassen": 473, "gebaeude": 3202}, {"key": "teilffhee", "name": "Märkisches Viertel", "strassen": 1095, "gebaeude": 1596}, {"key": "teilbbabbd", "name": "Waidmannslust", "strassen": 539, "gebaeude": 2320}, {"key": "teilfghce", "name": "Konradshöhe", "strassen": 359, "gebaeude": 3076}, {"key": "teilccbcafg", "name": "Borsigwalde", "strassen": 609, "gebaeude": 1757}, {"key": "teilffhec", "name": "Grunewald", "strassen": 989, "gebaeude": 3055}, {"key": "teilbgehih", "name": "Westend", "strassen": 2526, "gebaeude": 5684}, {"key": "teilbbabcg", "name": "Charlottenburg", "strassen": 6021, "gebaeude": 5667}, {"key": "teilffhea", "name": "Wilmersdorf", "strassen": 3295, "gebaeude": 4626}, {"key": "teilbgdeg", "name": "Charlottenburg-Nord", "strassen": 1185, "gebaeude": 3359}, {"key": "teilbgehif", "name": "Schmargendorf", "strassen": 1044, "gebaeude": 2241}, {"key": "teilffheb", "name": "Halensee", "strassen": 534, "gebaeude": 781}, {"key": "teileaefie", "name": "Marzahn", "strassen": 6653, "gebaeude": 5067}, {"key": "teilbgehbd", "name": "Mahlsdorf", "strassen": 3167, "gebaeude": 15803}, {"key": "teileajcai", "name": "Biesdorf", "strassen": 4866, "gebaeude": 11709}, {"key": "teileaefig", "name": "Kaulsdorf", "strassen": 1969, "gebaeude": 9798}, {"key": "teileaefif", "name": "Hellersdorf", "strassen": 2771, "gebaeude": 2102}, {"key": "teilbgcije", "name": "Tempelhof", "strassen": 3455, "gebaeude": 7327}, {"key": "teilffhfb", "name": "Schöneberg", "strassen": 4884, "gebaeude": 5424}, {"key": "teilbfhggf", "name": "Lichtenrade", "strassen": 2853, "gebaeude": 16149}, {"key": "teilbgcjaa", "name": "Mariendorf", "strassen": 3158, "gebaeude": 8988}, {"key": "teilffhfd", "name": "Marienfelde", "strassen": 2843, "gebaeude": 5892}, {"key": "teilffhfc", "name": "Friedenau", "strassen": 1205, "gebaeude": 1431}, {"key": "teileajcad", "name": "Alt-Hohenschönhausen", "strassen": 2610, "gebaeude": 7247}, {"key": "teileajcag", "name": "Lichtenberg", "strassen": 2439, "gebaeude": 3056}, {"key": "teileajcaf", "name": "Wartenberg", "strassen": 366, "gebaeude": 2568}, {"key": "teileajcah", "name": "Karlshorst", "strassen": 2685, "gebaeude": 6033}, {"key": "teilebcbgh", "name": "Friedrichsfelde", "strassen": 2101, "gebaeude": 2105}, {"key": "teilebdeca", "name": "Neu-Hohenschönhausen", "strassen": 1402, "gebaeude": 999}, {"key": "teileajcae", "name": "Rummelsburg", "strassen": 1424, "gebaeude": 2367}, {"key": "teilebcbgg", "name": "Falkenberg", "strassen": 312, "gebaeude": 1174}, {"key": "teileahhbf", "name": "Fennpfuhl", "strassen": 853, "gebaeude": 435}, {"key": "teileahjcg", "name": "Malchow", "strassen": 142, "gebaeude": 302}, {"key": "teilbgcjab", "name": "Britz", "strassen": 2763, "gebaeude": 9870}, {"key": "teilffhfh", "name": "Rudow", "strassen": 2652, "gebaeude": 14118}, {"key": "teileajcbd", "name": "Neukölln", "strassen": 6635, "gebaeude": 7333}, {"key": "teilbgcfhd", "name": "Buckow", "strassen": 2162, "gebaeude": 8272}, {"key": "teileajcbf", "name": "Gropiusstadt", "strassen": 929, "gebaeude": 913}, {"key": "teilbgfgg", "name": "Mitte", "strassen": 5732, "gebaeude": 8391}, {"key": "teilcicgh", "name": "Wedding", "strassen": 3461, "gebaeude": 5493}, {"key": "teilciddj", "name": "Moabit", "strassen": 3362, "gebaeude": 4005}, {"key": "teilciecg", "name": "Gesundbrunnen", "strassen": 2872, "gebaeude": 5128}, {"key": "teilffhfa", "name": "Tiergarten", "strassen": 1680, "gebaeude": 1207}, {"key": "teilbgfgh", "name": "Hansaviertel", "strassen": 290, "gebaeude": 228}, {"key": "teilffhgf", "name": "Kreuzberg", "strassen": 6636, "gebaeude": 8108}, {"key": "teilffhgd", "name": "Friedrichshain", "strassen": 4425, "gebaeude": 4356}]}
+
+const fmt=n=>n.toLocaleString('de-DE')
+const rows={}
+let plan=[]
+function node(type,text,parent){const el=document.createElement(type);el.textContent=text;parent.append(el);return el}
+function label(k){const r=rows[k];return (r.kind==='Land'?'Ganzes Land · ':r.kind==='Bezirk'?'Bezirk · ':r.kind==='Ortsteil'?'Ortsteil · ':'')+r.name}
+function changeRegion(keys,key,rows){
+ if(keys.includes(key))return keys.filter(k=>k!==key)
+ const r=rows[key]
+ let next=keys.filter(k=>rows[k].land!==r.land||!(r.kind==='Land'||rows[k].kind==='Land'||rows[k].parent===key||r.parent===k))
+ next.push(key)
+ if(r.parent){
+  const siblings=Object.keys(rows).filter(k=>rows[k].parent===r.parent)
+  if(siblings.every(k=>next.includes(k)))return changeRegion(next.filter(k=>!siblings.includes(k)),r.parent,rows)
+ }
+ return next
+}
+
+function setPlan(next,save=true){
+ if(next.length>250){$('notice').textContent='Bis zu 250 Einträge. Wähle für größere Gebiete ganze Länder.';return}
+ plan=next
+ $('notice').textContent='';$('url').hidden=true
+ if(save)try{localStorage.setItem(storage,plan.join(','))}catch{}
+ $('num').textContent=plan.length
+ $('plan').replaceChildren()
+ plan.forEach((k,i)=>{
+  const el=node('div','',$('plan'));el.className='entry'
+  node('span',(i+1)+'. '+label(k),el)
+  const up=node('button','↑',el);up.disabled=!i;up.setAttribute('aria-label',label(k)+' nach oben')
+  up.onclick=()=>{const p=plan.slice();p.splice(i,1);p.splice(i-1,0,k);setPlan(p)}
+  const del=node('button','×',el);del.setAttribute('aria-label',label(k)+' entfernen');del.onclick=()=>setPlan(plan.filter(a=>a!==k))
+ })
+ $('share').disabled=$('clear').disabled=!plan.length
+ $('go').setAttribute('aria-disabled',String(!plan.length))
+ if(plan.length)$('go').href='http://127.0.0.1:5195/#auswahl='+plan.join(',')
+ else $('go').removeAttribute('href')
+ draw()
+}
+function draw(){
+ const land=$('land').value,q=$('find').value.trim().toLowerCase()
+ $('sort').textContent=land==='11'?'12 Bezirke mit 97 Ortsteilen · nach Fläche':'Nach Einwohnerzahl · Stand Ende 2025'
+ $('list').replaceChildren()
+ for(const [k,r] of Object.entries(rows)){
+  if(r.land!==land||!r.name.toLowerCase().includes(q))continue
+  const i=plan.indexOf(k),b=node('button','',$('list'))
+  b.className='item';b.setAttribute('aria-pressed',String(i>=0))
+  node('i',i<0?'+':String(i+1),b)
+  const title=node('span',label(k),b)
+  node('small',r.parent&&r.kind==='Ortsteil'?rows[r.parent].name:r.kind==='Gemeinde'?'Gemeindeschlüssel '+r.code:r.kind,title)
+  node('em',r.area?fmt(r.area)+' km²':fmt(r.pop)+' Einw.',b)
+  b.onclick=()=>setPlan(changeRegion(plan,k,rows))
+ }
+ if(!$('list').childElementCount)$('list').textContent='Kein Treffer im ausgewählten Bundesland.'
+}
+$('share').onclick=async()=>{
+ const url=new URL(location.href);url.hash='plan='+plan.join(',')
+ try{await navigator.clipboard.writeText(url.href);$('notice').textContent='Planlink kopiert.'}
+ catch{$('url').hidden=false;$('url').value=url.href;$('url').select();$('notice').textContent='Markierten Link kopieren.'}
+}
+$('clear').onclick=()=>setPlan([])
+$('find').oninput=draw
+$('land').onchange=()=>{$('find').value='';draw();$('list').scrollTop=0}
+async function init(){
+ const res=await fetch('./gemeinden.json');if(!res.ok)throw Error()
+ const data=await res.json()
+ const codes={"berlin": "11000000", "hamburg": "02000000", "muenchen": "09162000", "koeln": "05315000", "frankfurt": "06412000", "duesseldorf": "05111000", "leipzig": "14713000", "stuttgart": "08111000", "dortmund": "05913000", "bremen": "04011000", "essen": "05113000", "dresden": "14612000", "nuernberg": "09564000", "hannover": "03241001", "duisburg": "05112000", "bochum": "05911000", "wuppertal": "05124000", "bielefeld": "05711000", "bonn": "05314000", "mannheim": "08222000", "karlsruhe": "08212000", "muenster": "05515000", "augsburg": "09761000", "wiesbaden": "06414000", "moenchengladbach": "05116000", "gelsenkirchen": "05513000", "aachen": "05334002", "braunschweig": "03101000", "kiel": "01002000", "chemnitz": "14511000"}
+ for(const [k,[name,land,pop,kind,area,parent]] of Object.entries(data.index)){
+  const code=k.startsWith('ort')?Array.from(k.slice(3),x=>x.charCodeAt(0)-97).join(''):kind==='Gemeinde'?codes[k]:''
+  rows[k]={name,land,pop,kind,area,parent,code}
+ }
+ for(const [id,title] of Object.entries(data.states).sort((a,b)=>a[1].localeCompare(b[1],'de')))$('land').add(new Option(title,id))
+ const imported=new URLSearchParams(location.hash.slice(1)).get('plan')
+ let saved=''
+ try{saved=localStorage.getItem(storage)||''}catch{}
+ const keys=(imported||saved).split(',').filter(Boolean)
+ if(keys.length>250||keys.some(k=>!Object.hasOwn(rows,k)))throw Error()
+ $('land').value=rows[keys[0]]?.land||'11'
+ setPlan([...new Set(keys)].reduce((p,k)=>changeRegion(p,k,rows),[]),false)
+ if(imported){history.replaceState(null,'',location.pathname);$('notice').textContent='Geteilte Auswahl geöffnet. Dein eigener gespeicherter Plan bleibt bis zur ersten Änderung erhalten.'}
+ const table=node('table','',$('report'))
+ const list=[['Ortsteil','Straßenwege','Umrisse'],...census.teile.map(r=>[r.name,r.strassen,r.gebaeude])]
+ list.forEach((values,i)=>{const tr=node('tr','',table);values.forEach(v=>node(i?'td':'th',typeof v==='number'?fmt(v):v,tr))})
+ $('stats').textContent=fmt(census.teile.reduce((n,r)=>n+r.gebaeude,0))+' Gebäudeumrisse · '+fmt(census.autobahnen)+' Autobahnabschnitte · '+fmt(census.rampen)+' Rampen einschließlich Umland'
+ $('csv').onclick=()=>{
+  const a=document.createElement('a');a.download='Berlin-Ortsteile.csv'
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+list.map(r=>r.join(';')).join('\r\n')+'\r\n© OpenStreetMap-Mitwirkende · ODbL'],{type:'text/csv;charset=utf-8'}))
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ }
+}
+init().catch(()=>{$('sort').textContent='Gebietsdaten oder Planlink ungültig. Bitte die Seite ohne Planlink neu öffnen.'})
+</script></body></html>
