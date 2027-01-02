@@ -5,16 +5,29 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#19191c;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,a{font:inherit;color:inherit}button,a{cursor:pointer;font-weight:600;text-decoration:none}button,select,input,.link{background:#f3f5f8;border:0;border-radius:22px;padding:11px 16px}button:hover,.link:hover{filter:brightness(.94)}button:disabled{opacity:.45;cursor:default}nav{background:#202022;position:fixed;inset:0 auto 0 0;width:84px;display:flex;align-items:center;gap:22px;flex-direction:column;padding:23px 0;color:#fff}nav b,nav a{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:23px}nav b{background:#fff5d5;color:#19191c;margin-bottom:50px}nav a:hover,nav a:first-of-type{background:#39393c}main{margin-left:84px;padding:30px 4vw 50px;max-width:1700px}header,.row,.item,.entry{display:flex;align-items:center;gap:10px}header,.row{flex-wrap:wrap}header{justify-content:space-between;margin-bottom:32px}h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.05em}h2{font-size:21px;letter-spacing:-.04em}small,.hint,footer{color:#606568;font-size:13px}section{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 32px}article,aside,details{padding:22px;border-radius:22px}article{background:#e2f1ff;min-width:0}article:nth-child(2){background:#eee5fa}article:nth-child(3){background:#dcf4e3}article:nth-child(4){background:#fbf1d2}article strong{display:block;font-size:clamp(21px,2.1vw,32px);letter-spacing:-.04em;margin-bottom:8px}.layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(295px,1fr);gap:30px}aside{background:#202022;color:white;align-self:start;position:sticky;top:15px}aside p,aside small{color:#cccdd2}aside p{font-size:14px;margin:15px 0}aside button,aside a{background:#3a3b3f;color:white;font-size:14px}aside .primary{background:#c9e6ff;color:#15161a;display:block;text-align:center;border-radius:25px;padding:13px;margin:14px 0}aside .primary[aria-disabled=true]{opacity:.5;pointer-events:none}#plan{max-height:42vh;overflow:auto}#plan:empty:after{display:block;content:'Noch keine Gebiete ausgewählt';padding:22px 0;color:#ccc}.entry{padding:11px 0;border-bottom:1px solid #494950}.entry span,.item span{flex:1;overflow-wrap:anywhere}.entry button{padding:5px 10px}.filters{margin:15px 0}input{flex:1;min-width:100px;max-width:100%}select{max-width:100%}#list{max-height:65vh;overflow:auto}.item{width:100%;text-align:left;background:white;border-radius:12px;padding:12px 8px;border-bottom:1px solid #eee}.item[aria-pressed=true]{background:#e1f4ec}.item i{display:grid;place-items:center;width:34px;height:34px;background:#232426;color:#fff;border-radius:11px;font-style:normal}.item small{display:block;font-weight:400}.item em{font-size:13px;font-weight:500;font-style:normal}.item:hover{background:#f1f6fc}details{background:#f4f7fa;margin-top:24px}summary{font-size:18px;font-weight:650;cursor:pointer}details p,footer{margin-top:14px}#notice{color:#ffe7a4;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:9px;text-align:right;border-bottom:1px solid #ddd}td:first-child,th:first-child{text-align:left}footer a,details a{text-decoration:underline}#url{width:100%;color:#19191c}#report{margin:16px 0;max-height:350px;overflow:auto}
 @media(max-width:850px){nav{display:none}main{margin:0;padding:20px}section{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}aside{position:static}article{padding:15px}.item em{font-size:12px}.item{font-size:14px}header{margin-bottom:20px}#list{max-height:53vh}details{padding:15px}}
+</style><style>
+#work.tiles{display:block}
+.province{margin:6px 0}
+.areaHead{background:#eef5fc;display:flex;align-items:center;justify-content:space-between;gap:6px;border-radius:14px;padding:5px 8px;font-weight:650}
+.areaHead .fold,.areaHead .whole{font:inherit;font-size:14px;min-height:40px;padding:8px;border:0;border-radius:10px;display:block}
+.areaHead .fold{flex:1;background:transparent;color:#202225;text-align:left;overflow-wrap:anywhere}
+.areaHead .fold:disabled{opacity:1;cursor:default}
+.areaHead .whole{background:white;color:#214b72;font-size:13px}
+.areaHead .whole[aria-pressed=true]{background:#19654d;color:white}
+.areaHead .whole:disabled{opacity:.55}
+.subarea{margin:4px 0 4px 10px;border-left:2px solid #e8edf2;padding-left:5px}
+.subarea .areaHead{background:#f5f5f6}
+.tiles .subarea>button{width:100%}
 </style></head>
 <body><nav aria-label="Navigation"><b>F</b><a href="#gebiete" title="Gebiete">▦</a><a href="#reihe" title="Warteliste">☷</a><a href="./" title="Tutorial">?</a></nav>
 <main><header><div><small>FAHRWERK · ONLINE</small><h1>Developer Center</h1></div><div class="row"><a class="link" href="./">Tutorial</a><a class="link" href="#reihe">Warteliste <span id="num">0</span> ↓</a></div></header>
 <h2>Deutschland</h2>
 <section><article><strong>16</strong>Bundesländer</article><article><strong>10.953</strong>Gebietseinträge</article><article><strong>97 / 97</strong>Berliner Ortsteile geprüft</article><article><strong>10 km</strong>Autobahnen im Umland</article></section>
 <div class="layout"><div id="gebiete"><h2>Gebiete auswählen</h2>
-<div class="row filters"><select id="land" aria-label="Bundesland"></select><input id="find" placeholder="Ort suchen" type="search" aria-label="Ort suchen"></div>
+<div class="row filters"><input id="find" placeholder="Stadt oder Bundesland suchen" style="width:100%" type="search" aria-label="Ort suchen"></div>
 <p class="hint" id="sort">Gebiete werden geladen …</p><div id="list"></div></div>
-<aside id="reihe"><h2>Deine Warteliste</h2><p>Die Reihenfolge bestimmst du. Ganze Länder ersetzen bereits gewählte Orte darin.</p><div id="plan"></div>
-<a id="go" class="primary" aria-disabled="true" target="_blank" rel="noopener">An lokalen Generator übergeben ↗</a>
+<dialog id="startHelp" style="margin:auto;max-width:min(400px,90vw);border:0;border-radius:20px;padding:24px"><h2>Ist der Generator geöffnet?</h2><p>Öffne zuerst „Developer Center.command“ im FAHRWERK-Ordner auf diesem Rechner. Lass das Fenster offen. Ohne das Programm ist die lokale Adresse nicht erreichbar.</p><p>Auf einem anderen Gerät? Kopiere den Planlink und öffne ihn am Produktionsrechner.</p><button onclick="this.closest('dialog').close()">Zurück</button> <a class="primary" id="launch" target="_blank" rel="noopener">Ja, Auswahl übergeben ↗</a></dialog><aside id="reihe"><h2>Deine Warteliste</h2><p>Die Reihenfolge bestimmst du. Ganze Länder ersetzen bereits gewählte Orte darin.</p><div id="plan"></div>
+<a id="go" class="primary" aria-disabled="true" target="_blank" rel="noopener">Generator öffnen …</a>
 <div class="row"><button id="share" disabled>Planlink kopieren</button><button id="clear" disabled>Leeren</button></div>
 <p id="notice" role="status"></p><input id="url" aria-label="Planlink" readonly hidden>
 <small>Der Plan bleibt in diesem Browser. Wer den Link hat, kann eine Kopie öffnen. Reservieren und Bauen erfolgen nach Bestätigung auf deinem Rechner.</small></aside></div>
@@ -63,47 +76,113 @@ function setPlan(next,save=true){
  else $('go').removeAttribute('href')
  draw()
 }
-function draw(){
- const land=$('land').value,q=$('find').value.trim().toLowerCase()
- $('sort').textContent=land==='11'?'12 Bezirke mit 97 Ortsteilen · nach Fläche':'Nach Einwohnerzahl · Stand Ende 2025'
- $('list').replaceChildren()
+const expanded=new Set()
+function territoryTree(box,states,rows,selected,query,render,refresh,accept=null){
+ const scroll=query!==box.dataset.search?0:box.scrollTop
+ box.dataset.search=query
+ box.replaceChildren()
+ const groups=new Map(),roots=[]
  for(const [k,r] of Object.entries(rows)){
-  if(r.land!==land||!r.name.toLowerCase().includes(q))continue
-  const i=plan.indexOf(k),b=node('button','',$('list'))
+  if(r.kind==='Land')roots.push(k)
+  else{
+   const parent=r.parent||r.land
+   if(!groups.has(parent))groups.set(parent,[])
+   groups.get(parent).push(k)
+  }
+ }
+ roots.sort((a,b)=>states[rows[a].land].localeCompare(states[rows[b].land],'de'))
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss')
+ const q=norm(query.trim())
+ function branch(k,depth,all){
+  const r=rows[k],title=depth?r.name:states[r.land]
+  const children=groups.get(depth?k:r.land)||groups.get(k)||[]
+  const match=all||norm(title).includes(q)
+  const filtered=!!(q||accept)
+  const nested=filtered?children.map(c=>branch(c,depth+1,match)).filter(Boolean):[]
+  const selectable=match&&(!accept||accept(k))
+  if(!selectable&&!nested.length)return null
+  const group=document.createElement('div')
+  group.className=depth?'subarea':'province'
+  const active=selected.includes(k)
+  if(children.length||!depth){
+   const line=document.createElement('div')
+   line.className='areaHead'
+   const open=filtered||expanded.has(k)
+   if(children.length){
+    const toggle=document.createElement('button')
+    toggle.className='fold'
+    const count=selected.filter(c=>depth?rows[c]?.parent===k:rows[c]?.land===r.land).length
+    toggle.textContent=(open?'▾  ':'▸  ')+title+(!active&&count?' · '+count+' gewählt':'')
+    toggle.setAttribute('aria-expanded',String(open))
+    toggle.disabled=filtered
+    toggle.onclick=()=>{
+     if(open)expanded.delete(k);else expanded.add(k)
+     refresh()
+     document.getElementById('fold-'+k)?.focus({preventScroll:true})
+    }
+    toggle.id='fold-'+k
+    line.append(toggle)
+   }else line.textContent=title
+   if(selectable){
+    const btn=render(k)
+    btn.className='whole'
+    btn.textContent=active?'✓ Gewählt':r.phase||'Ganz wählen'
+    btn.setAttribute('aria-label',title+(active?' entfernen':' komplett wählen'))
+    line.append(btn)
+   }
+   group.append(line)
+   if(open){
+    if(filtered)group.append(...nested)
+    else for(const child of children)group.append(branch(child,depth+1,true))
+   }
+  }else group.append(render(k))
+  return group
+ }
+ for(const root of roots){const item=branch(root,0,false);if(item)box.append(item)}
+ if(!box.children.length)box.textContent='Kein Treffer. Prüfe den Ortsnamen oder lösche den Filter.'
+ box.scrollTop=scroll
+}
+let states={}
+function draw(){
+ $('sort').textContent='Land aufklappen oder ganz wählen. Die Suche zeigt Treffer aus ganz Deutschland.'
+ territoryTree($('list'),states,rows,plan,$('find').value,k=>{
+  const r=rows[k],i=plan.indexOf(k),b=document.createElement('button')
   b.className='item';b.setAttribute('aria-pressed',String(i>=0))
   node('i',i<0?'+':String(i+1),b)
   const title=node('span',label(k),b)
   node('small',r.parent&&r.kind==='Ortsteil'?rows[r.parent].name:r.kind==='Gemeinde'?'Gemeindeschlüssel '+r.code:r.kind,title)
   node('em',r.area?fmt(r.area)+' km²':fmt(r.pop)+' Einw.',b)
   b.onclick=()=>setPlan(changeRegion(plan,k,rows))
- }
- if(!$('list').childElementCount)$('list').textContent='Kein Treffer im ausgewählten Bundesland.'
+  return b
+ },draw)
 }
 $('share').onclick=async()=>{
  const url=new URL(location.href);url.hash='plan='+plan.join(',')
  try{await navigator.clipboard.writeText(url.href);$('notice').textContent='Planlink kopiert.'}
  catch{$('url').hidden=false;$('url').value=url.href;$('url').select();$('notice').textContent='Markierten Link kopieren.'}
 }
+$('go').onclick=e=>{e.preventDefault();if(plan.length){$('launch').href=$('go').href;$('startHelp').showModal()}}
 $('clear').onclick=()=>setPlan([])
 $('find').oninput=draw
-$('land').onchange=()=>{$('find').value='';draw();$('list').scrollTop=0}
+
 async function init(){
- const res=await fetch('./gemeinden.json');if(!res.ok)throw Error()
+ const res=await fetch('./gemeinden.json?v=2');if(!res.ok)throw Error()
  const data=await res.json()
  const codes={"berlin": "11000000", "hamburg": "02000000", "muenchen": "09162000", "koeln": "05315000", "frankfurt": "06412000", "duesseldorf": "05111000", "leipzig": "14713000", "stuttgart": "08111000", "dortmund": "05913000", "bremen": "04011000", "essen": "05113000", "dresden": "14612000", "nuernberg": "09564000", "hannover": "03241001", "duisburg": "05112000", "bochum": "05911000", "wuppertal": "05124000", "bielefeld": "05711000", "bonn": "05314000", "mannheim": "08222000", "karlsruhe": "08212000", "muenster": "05515000", "augsburg": "09761000", "wiesbaden": "06414000", "moenchengladbach": "05116000", "gelsenkirchen": "05513000", "aachen": "05334002", "braunschweig": "03101000", "kiel": "01002000", "chemnitz": "14511000"}
  for(const [k,[name,land,pop,kind,area,parent]] of Object.entries(data.index)){
   const code=k.startsWith('ort')?Array.from(k.slice(3),x=>x.charCodeAt(0)-97).join(''):kind==='Gemeinde'?codes[k]:''
   rows[k]={name,land,pop,kind,area,parent,code}
  }
- for(const [id,title] of Object.entries(data.states).sort((a,b)=>a[1].localeCompare(b[1],'de')))$('land').add(new Option(title,id))
+ states=data.states
  const imported=new URLSearchParams(location.hash.slice(1)).get('plan')
  let saved=''
  try{saved=localStorage.getItem(storage)||''}catch{}
  const keys=(imported||saved).split(',').filter(Boolean)
- if(keys.length>250||keys.some(k=>!Object.hasOwn(rows,k)))throw Error()
- $('land').value=rows[keys[0]]?.land||'11'
+ const invalid=keys.length>250||keys.some(k=>!Object.prototype.hasOwnProperty.call(rows,k))
+ if(invalid)keys.length=0
  setPlan([...new Set(keys)].reduce((p,k)=>changeRegion(p,k,rows),[]),false)
  if(imported){history.replaceState(null,'',location.pathname);$('notice').textContent='Geteilte Auswahl geöffnet. Dein eigener gespeicherter Plan bleibt bis zur ersten Änderung erhalten.'}
+ if(invalid)$('notice').textContent='Der Plan enthält unbekannte oder zu viele Gebiete. Du kannst neu wählen.'
  const table=node('table','',$('report'))
  const list=[['Ortsteil','Straßenwege','Umrisse'],...census.teile.map(r=>[r.name,r.strassen,r.gebaeude])]
  list.forEach((values,i)=>{const tr=node('tr','',table);values.forEach(v=>node(i?'td':'th',typeof v==='number'?fmt(v):v,tr))})
@@ -114,5 +193,5 @@ async function init(){
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
  }
 }
-init().catch(()=>{$('sort').textContent='Gebietsdaten oder Planlink ungültig. Bitte die Seite ohne Planlink neu öffnen.'})
+init().catch(()=>{$('sort').textContent='Gebietsliste konnte nicht geladen werden. Prüfe die Verbindung und lade die Seite neu.'})
 </script></body></html>

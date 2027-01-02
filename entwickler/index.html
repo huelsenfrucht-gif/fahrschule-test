@@ -31,6 +31,19 @@ main{grid-template-columns:94px minmax(0,1fr)}section{padding:32px clamp(24px,5v
 @media(max-width:900px){main{grid-template-columns:1fr}section{padding:24px}aside{position:relative;top:0}}
 @media(max-width:550px){section{padding:17px 14px}.tiles button{font-size:13px;overflow-wrap:anywhere;line-height:1.2;min-height:48px}.tiles .tile{font-size:11px;width:23px;height:26px}.tiles{max-height:33vh;grid-template-columns:repeat(2,minmax(0,1fr))}.mark{font-size:15px}.scope{font-size:13px}}
 @media(max-width:550px){header{gap:5px;flex-wrap:wrap}header a{padding:9px;font-size:12px}header b{width:100%}header a:first-of-type{margin-left:0!important}}
+</style><style>
+#work.tiles{display:block}
+.province{margin:6px 0}
+.areaHead{background:#eef5fc;display:flex;align-items:center;justify-content:space-between;gap:6px;border-radius:14px;padding:5px 8px;font-weight:650}
+.areaHead .fold,.areaHead .whole{font:inherit;font-size:14px;min-height:40px;padding:8px;border:0;border-radius:10px;display:block}
+.areaHead .fold{flex:1;background:transparent;color:#202225;text-align:left;overflow-wrap:anywhere}
+.areaHead .fold:disabled{opacity:1;cursor:default}
+.areaHead .whole{background:white;color:#214b72;font-size:13px}
+.areaHead .whole[aria-pressed=true]{background:#19654d;color:white}
+.areaHead .whole:disabled{opacity:.55}
+.subarea{margin:4px 0 4px 10px;border-left:2px solid #e8edf2;padding-left:5px}
+.subarea .areaHead{background:#f5f5f6}
+.tiles .subarea>button{width:100%}
 </style>
 <main>
 <nav aria-label="Schritte"><svg viewBox="0 0 24 24" fill="#222"><path d="M8 3l12 6v5L8 8zm-3 6 12 6v5L5 14zm0 7 8 4v3l-8-4z"/></svg></nav>
@@ -40,7 +53,7 @@ main{grid-template-columns:94px minmax(0,1fr)}section{padding:32px clamp(24px,5v
 <div class="layout"><div>
 <small id="count"></small><h1 id="headline" tabindex="-1"></h1><p id="intro"></p>
 <div class="scope" id="scope">16 Bundesländer · Gemeinden und Berliner Ortsteile · Ziel ist das ganze Stadtgebiet mit Autobahnen und Anschlussstellen bis 10 km außerhalb. Das Center prüft, welche Kartendateien vorhanden sind.</div>
-<select id="land" aria-label="Bundesland" style="font:inherit;border:0;border-radius:16px;background:#e3f1ff;padding:12px"></select>
+
 <input type="search" id="query" placeholder="Stadt suchen …" aria-label="Stadt suchen">
 <div id="work"></div><div id="message" role="status"></div>
 <div class="buttons"><button id="back">← Zurück</button><button class="primary" id="next">Weiter →</button></div>
@@ -53,12 +66,71 @@ main{grid-template-columns:94px minmax(0,1fr)}section{padding:32px clamp(24px,5v
 <script>
 const $=id=>document.getElementById(id)
 
-function regionSetup(states,redraw){
- const box=$('land')
- if(box.options.length)return
- for(const [id,label] of Object.entries(states).sort((a,b)=>a[1].localeCompare(b[1],'de')))box.add(new Option(label,id))
- box.value='11'
- box.onchange=()=>{document.querySelector('input[type=search]').value='';redraw()}
+const expanded=new Set()
+function territoryTree(box,states,rows,selected,query,render,refresh,accept=null){
+ const scroll=query!==box.dataset.search?0:box.scrollTop
+ box.dataset.search=query
+ box.replaceChildren()
+ const groups=new Map(),roots=[]
+ for(const [k,r] of Object.entries(rows)){
+  if(r.kind==='Land')roots.push(k)
+  else{
+   const parent=r.parent||r.land
+   if(!groups.has(parent))groups.set(parent,[])
+   groups.get(parent).push(k)
+  }
+ }
+ roots.sort((a,b)=>states[rows[a].land].localeCompare(states[rows[b].land],'de'))
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss')
+ const q=norm(query.trim())
+ function branch(k,depth,all){
+  const r=rows[k],title=depth?r.name:states[r.land]
+  const children=groups.get(depth?k:r.land)||groups.get(k)||[]
+  const match=all||norm(title).includes(q)
+  const filtered=!!(q||accept)
+  const nested=filtered?children.map(c=>branch(c,depth+1,match)).filter(Boolean):[]
+  const selectable=match&&(!accept||accept(k))
+  if(!selectable&&!nested.length)return null
+  const group=document.createElement('div')
+  group.className=depth?'subarea':'province'
+  const active=selected.includes(k)
+  if(children.length||!depth){
+   const line=document.createElement('div')
+   line.className='areaHead'
+   const open=filtered||expanded.has(k)
+   if(children.length){
+    const toggle=document.createElement('button')
+    toggle.className='fold'
+    const count=selected.filter(c=>depth?rows[c]?.parent===k:rows[c]?.land===r.land).length
+    toggle.textContent=(open?'▾  ':'▸  ')+title+(!active&&count?' · '+count+' gewählt':'')
+    toggle.setAttribute('aria-expanded',String(open))
+    toggle.disabled=filtered
+    toggle.onclick=()=>{
+     if(open)expanded.delete(k);else expanded.add(k)
+     refresh()
+     document.getElementById('fold-'+k)?.focus({preventScroll:true})
+    }
+    toggle.id='fold-'+k
+    line.append(toggle)
+   }else line.textContent=title
+   if(selectable){
+    const btn=render(k)
+    btn.className='whole'
+    btn.textContent=active?'✓ Gewählt':r.phase||'Ganz wählen'
+    btn.setAttribute('aria-label',title+(active?' entfernen':' komplett wählen'))
+    line.append(btn)
+   }
+   group.append(line)
+   if(open){
+    if(filtered)group.append(...nested)
+    else for(const child of children)group.append(branch(child,depth+1,true))
+   }
+  }else group.append(render(k))
+  return group
+ }
+ for(const root of roots){const item=branch(root,0,false);if(item)box.append(item)}
+ if(!box.children.length)box.textContent='Kein Treffer. Prüfe den Ortsnamen oder lösche den Filter.'
+ box.scrollTop=scroll
 }
 function changeRegion(keys,key,rows){
  if(keys.includes(key))return keys.filter(k=>k!==key)
@@ -75,9 +147,9 @@ function regionalLabel(r){
  return (r.kind==='Land'?'Ganzes Bundesland · ':r.kind==='Ortsteil'?'Ortsteil · ':r.kind==='Bezirk'?'Bezirk · ':'')+r.name
 }
 
-let cities={},regions={}
+let cities={},regions={},states={}
 const steps=[
- ['Wählen','Welche Stadt möchtest du bauen?','Tippe auf eine Stadt. Du kannst auch mehrere wählen. Tippe noch einmal, um sie wegzunehmen.','Gemeinden nach Einwohnerzahl, Berliner Bezirke und Ortsteile nach Fläche. Ganz Berlin enthält alle 97 Ortsteile. Du kannst hier üben. Niemand reserviert oder baut dabei etwas.'],
+ ['Wählen','Welche Stadt möchtest du bauen?','Klappe ein Land auf und tippe auf eine Stadt oder wähle das ganze Land. Du kannst auch mehrere wählen. Tippe noch einmal, um sie wegzunehmen.','Gemeinden nach Einwohnerzahl, Berliner Bezirke und Ortsteile nach Fläche. Ganz Berlin enthält alle 97 Ortsteile. Du kannst hier üben. Niemand reserviert oder baut dabei etwas.'],
  ['Sortieren','Was kommt zuerst?','Die Stadt mit der 1 kommt zuerst. Mit dem Pfeil schiebst du eine Stadt nach oben.','Dein Rechner baut eine Stadt nach der anderen. Deine Auswahl ist bisher nur hier zu sehen.'],
  ['Öffnen','Öffne dein Center.','Öffne auf deinem Mac im Ordner FAHRWERK die Datei „Developer Center.command“. Lass das Fenster offen. Klicke dann unten auf den blauen Knopf.','Dein Center prüft, welche Städte frei sind. Was dein Team schon übernommen hat, lässt es aus.'],
  ['Starten','Sag deinem Team Bescheid.','Diese Schritte machst du im Center auf deinem Mac. Hier kannst du sie in Ruhe nachlesen.','Du willst nur üben? Dann hör vor dem Reservieren auf. Deine Auswahl ist noch kein Auftrag.']
@@ -100,7 +172,7 @@ function draw(){
   b.classList.toggle('current',i%4===step);b.setAttribute('aria-current',i%4===step?'step':'false')
  })
  $('headline').textContent=title;$('intro').textContent=intro;$('tip').textContent=tip
- $('land').hidden=$('query').hidden=$('scope').hidden=step!==0
+ $('query').hidden=$('scope').hidden=step!==0
  $('count').textContent='Schritt '+(step+1)+' von 4'
  $('plan').textContent=chosen.map(c=>cities[c]).join(' → ')||'Noch keine Stadt'
  $('message').textContent='';$('back').disabled=step===0
@@ -109,16 +181,15 @@ function draw(){
  if(step===0){
   work.className='tiles'
   let n=0
-  for(const [key,r] of Object.entries(regions)){
-   if(r.land!==$('land').value)continue
+  territoryTree(work,states,regions,chosen,$('query').value,key=>{
+   const r=regions[key]
    const i=chosen.indexOf(key),b=document.createElement('button')
    b.dataset.city=cities[key].toLowerCase();b.classList.toggle('picked',i>=0);b.setAttribute('aria-pressed',String(i>=0))
-   b.innerHTML='<span class="tile">'+(++n)+'</span><span></span><span class="mark">'+(i<0?'+':i+1)+'</span>'
+   b.innerHTML='<span class="tile">'+(r.kind==='Land'||r.kind==='Bezirk'?'':++n)+'</span><span></span><span class="mark">'+(i<0?'+':i+1)+'</span>'
    b.children[1].textContent=cities[key]+' · '+(r.area?r.area+' km²':r.pop.toLocaleString('de-DE')+' Einw.')
    b.onclick=()=>{chosen=changeRegion(chosen,key,regions);draw()}
-   work.append(b)
-  }
-  filterCities();return
+   return b
+  },draw);return
  }
  work.className=''
  function card(n,text){
@@ -144,13 +215,7 @@ function draw(){
   const note=document.createElement('p');note.textContent='Öffnet ein neues Fenster. Kein automatischer Start.';work.append(note)
  }
 }
-function filterCities(){
- const query=$('query').value.toLowerCase().trim()
- const buttons=document.querySelectorAll('#work [data-city]')
- for(const b of buttons)b.hidden=!b.dataset.city.includes(query)
- $('message').textContent=Array.from(buttons).every(b=>b.hidden)?'Keine Stadt gefunden. Entferne den Suchtext.':''
-}
-$('query').oninput=filterCities
+$('query').oninput=draw
 $('back').onclick=()=>move(step-1)
 $('next').onclick=()=>{if(step===3){$('message').textContent='Geschafft! Du kannst die Anleitung jederzeit wiederholen.';return}move(step+1)}
 $('reset').onclick=()=>{chosen=[];$('query').value='';move(0)}
@@ -159,6 +224,6 @@ fetch('./gemeinden.json').then(r=>r.json()).then(data=>{
   regions[key]={name,land,pop,kind,area,parent}
   cities[key]=regionalLabel(regions[key])
  }
- regionSetup(data.states,draw);draw()
+ states=data.states;draw()
 }).catch(()=>{$('message').textContent='Gebietsliste konnte nicht geladen werden. Bitte neu laden.'})
 </script></html>
